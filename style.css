@@ -390,3 +390,20 @@ html,body{background:#000;color:var(--white)}
 .wallet-detail-row strong{display:block;font-size:16px;line-height:1.2}.wallet-detail-row span{display:block;margin-top:5px;color:#aeb3bc;font-size:13px}.wallet-detail-row .chevron{position:absolute;right:16px;top:25px;color:#89a1aa}
 .wallet-detail-row.remove-proof{min-height:43px;margin-top:16px;color:#ff3b43;font-size:16px;font-weight:650}.wallet-detail-copy{margin:18px 16px 0;color:#c8cdd3;font-size:14px;line-height:1.5}
 
+.demo-credential{position:relative;isolation:isolate;flex:0 0 165px;overflow:hidden;margin:0 18px 14px;padding:15px;border-radius:12px;color:#fff;background:linear-gradient(130deg,#a32930,#e14138);box-shadow:inset 0 0 35px #ffffff18}
+.demo-credential::before,.demo-credential::after{position:absolute;z-index:-1;content:"";width:110px;height:250px;border-radius:36px;background:#ffffff12;transform:rotate(44deg)}
+.demo-credential::before{top:-150px;left:42%}.demo-credential::after{bottom:-170px;left:10%}
+.demo-age{background:linear-gradient(130deg,#263f4c,#8499a4)}
+.demo-card-top{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:750;letter-spacing:.3px}
+.demo-brand{display:flex;align-items:center;gap:4px;font-size:18px;font-weight:650;letter-spacing:-.7px}
+.demo-brand i{display:grid;width:20px;height:20px;place-items:center;border-radius:5px;background:#fff;color:#a52c32;font-style:normal;font-size:15px}
+.demo-age .demo-brand i{color:#334c58}
+.demo-card-main{display:flex;align-items:center;gap:24px;margin-top:14px}
+.demo-avatar{width:80px;height:90px;display:grid;place-items:center;flex:0 0 80px;border:1px solid #ffffff50;border-radius:10px;background:#ffffff21}
+.demo-avatar svg{width:46px;height:54px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.demo-card-detail{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.demo-card-detail strong{font-size:48px;line-height:1;font-weight:700}.demo-card-detail small{font-size:11px;color:#ffffffc9}.demo-card-detail b{font-size:14px;line-height:1.2}
+.demo-watermark{position:absolute;left:50%;top:54%;width:max-content;padding:6px 12px;border:2px solid #ffffffa8;border-radius:5px;background:#0009;color:#fff;transform:translate(-50%,-50%) rotate(-12deg);font-size:15px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.wallet-detail-actions .wallet-detail-row{border-bottom:1px solid #39393c}.wallet-detail-actions .wallet-detail-row:first-child{border-radius:10px 10px 0 0}.wallet-detail-actions .wallet-detail-row:last-child{border-bottom:0;border-radius:0 0 10px 10px}
+.wallet-detail-row.remove-proof{width:100%;margin-top:14px;text-align:left}
+@media(max-height:760px){.wallet-detail-spacer{flex-basis:20vh}.demo-credential{flex-basis:145px}.demo-card-main{margin-top:8px}.demo-avatar{width:68px;height:76px;flex-basis:68px}}

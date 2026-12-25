@@ -129,14 +129,23 @@
 
   function profileCardPage(isAge=false) {
     const description = isAge
-      ? 'Aldersbeviset lader dig bekræfte din alder og samtidig forblive anonym. Du kan bruge det online eller fysisk til køb med aldersgrænse og ved adgang til koncerter og natteliv.'
-      : 'e-Boks ID er din digitale identitet, som du nemt og sikkert kan bruge online til at logge ind på andre tjenester og til at bevise, hvem du er ved personligt fremmøde.';
+      ? 'Dette demo-alderkort viser et eksempel på et aldersmærke. Det bekræfter ikke alder og kan ikke bruges ved køb, adgangskontrol eller som legitimation.'
+      : 'Dette demo-ID er kun en visuel prototype. Det er ikke en digital identitet og kan ikke bruges til login eller personlig identifikation.';
     return `
       <div class="wallet-detail-spacer" aria-hidden="true"></div>
+      <article class="demo-credential ${isAge ? 'demo-age' : 'demo-id'}" aria-label="Ugyldigt demo ${isAge ? 'aldersbevis' : 'ID'}">
+        <div class="demo-card-top"><span class="demo-brand"><i>e</i> Boks</span><span>${isAge ? 'ALDERSBEVIS' : 'E-BOKS ID'}</span></div>
+        <div class="demo-card-main">
+          <div class="demo-avatar" aria-label="Illustreret profilavatar"><svg viewBox="0 0 64 72" aria-hidden="true"><circle cx="32" cy="21" r="13"/><path d="M8 65c1-16 10-24 24-24s23 8 24 24z"/></svg></div>
+          <div class="demo-card-detail">${isAge ? '<strong>18+</strong>' : `<small>Navn</small><b>${profileName}</b>`}</div>
+        </div>
+        <div class="demo-watermark">DEMO · IKKE GYLDIGT</div>
+      </article>
       <div class="wallet-detail-actions">
+        <button class="wallet-detail-row" data-action="add-photo"><strong>Tilføj pasfoto</strong><span>Gør dit bevis klar til personlig fremvisning</span><i class="chevron">›</i></button>
         <button class="wallet-detail-row" data-action="show-qr"><strong>Vis QR-kode</strong><span>Del dine oplysninger</span><i class="chevron">›</i></button>
-        <button class="wallet-detail-row remove-proof" data-action="remove-card">Fjern bevis</button>
       </div>
+      <button class="wallet-detail-row remove-proof" data-action="remove-card">Fjern bevis</button>
       <p class="wallet-detail-copy">${description}</p>`;
   }
 
@@ -210,9 +219,9 @@
       'add-service': 'Denne service er kun vist som en visuel oversigt.',
       'open-service': 'Denne service er ikke aktiv.',
       logout: 'Log af er ikke aktiv i denne prototype.',
-      'add-photo': 'Profilfotoet er allerede valgt.',
-      'show-qr': 'Der oprettes ikke en QR-kode til dette profilkort.',
-      'remove-card': 'Kortet er kun en visuel del af prototypen.'
+      'add-photo': 'Demoen bruger en illustration i stedet for et personligt foto.',
+      'show-qr': 'Demoen opretter ikke en QR-kode.',
+      'remove-card': 'Demo-kortet er kun en visuel prototype.'
     };
     showToast(responses[action] || 'Funktionen er ikke aktiv.');
   });
@@ -236,7 +245,7 @@
 
   // Fresh cache version: the previous worker's old app shell is discarded on activation.
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=8').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=9').catch(() => {}));
   }
   render();
 })();
