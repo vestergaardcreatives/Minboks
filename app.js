@@ -1,3 +1,6 @@
+// Variables used by Scriptable.
+// These must be at the very top of the file. Do not edit.
+// icon-color: light-brown; icon-glyph: sf:wand.and.stars;
 (() => {
   'use strict';
   const $ = (s, root=document) => root.querySelector(s);
@@ -226,7 +229,7 @@
 
       </article>
       <div class="wallet-detail-actions">
-        <button class="wallet-detail-row" data-action="add-photo"><strong>Tilføj pasfoto</strong><span>Gør dit bevis klar til personlig fremvisning</span><i class="chevron">›</i></button>
+ 
         <button class="wallet-detail-row" data-action="show-qr"><strong>Vis QR-kode</strong><span>Del dine oplysninger</span><i class="chevron">›</i></button>
       </div>
       <button class="wallet-detail-row remove-proof" data-action="remove-card">Fjern bevis</button>
