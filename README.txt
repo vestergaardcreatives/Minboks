@@ -1,9 +1,19 @@
-MinBoks – visuel prototype, version 19
+MINBOKS – FINAL REFERENCE BUILD (v7)
 
-- Begge kort har samme diskrete geometriske baggrundsmønster.
-- På alderskortet kan du trykke for at give Safari tilladelse til bevægelsessensoren. Vip derefter telefonen for at flytte en diagonal lysrefleksion hen over kortet.
-- Handlingen “Tilføj pasfoto” er fjernet.
-- QR-visningen er et tilfældigt dekorativt testmønster uden QR-kodens finder- og timingstrukturer og kan ikke scannes.
-- Kortene er tydeligt markeret TEST · IKKE GYLDIG og er ikke legitimation, aldersbevis eller adgangs-/loginbevis.
+Denne version er tilpasset de seneste skærmbilleder og skærmoptagelsen.
 
-Upload alle filer til roden af GitHub-repository'et og erstat de gamle. Luk derefter den installerede webapp helt og åbn den igen.
+UPLOAD ALLE FILER DIREKTE I REPOSITORY-RODEN:
+index.html, style.css, app.js, sw.js, manifest.json, icon.svg, icon.png, albert.jpg.
+
+GitHub Pages skal fortsat stå på main og /(root).
+
+Vigtige rettelser:
+- Genkendelige iPhone-proportioner og flydende bundnavigation.
+- Hjem-, Post-, Afsendere-, Plus- og Profil-skærmene er bevaret i den målte layoutstørrelse.
+- Plus-listen indeholder nu de ekstra kort fra skærmoptagelsen: Digital Servicebog, boligpapirer og værdigenstande.
+- MinBoks-branding bruges i stedet for e-Boks-logoet.
+- Albert V. Sørensens foto ligger i albert.jpg og vises kun på et personligt profilkort.
+- Profilkort og alderskort er tydeligt markeret IKKE GYLDIGT; de har ingen aktiv QR-kode, MitID, login eller alderskontrol.
+- Service worker-versionen er ændret til v7 og rydder gamle caches ved aktivering.
+
+Efter publicering: luk MinBoks helt og åbn den igen. Hvis den stadig viser gamle filer, slet genvejen fra hjemmeskærmen, åbn GitHub Pages-linket i Safari, opdatér siden og vælg Føj til hjemmeskærm igen.
