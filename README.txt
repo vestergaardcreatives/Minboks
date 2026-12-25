@@ -1,18 +1,9 @@
-MINBOKS – IPHONE-WEBAPP
+MINBOKS – reference layout v6
 
-Filerne skal ligge direkte i roden af GitHub-repository'et:
-index.html, style.css, app.js, manifest.json, sw.js, icon.svg og albert.jpg.
+Upload every file in this folder to the ROOT of the Minboks repository, replacing older files.
+Keep GitHub Pages on branch main and folder /(root).
 
-GitHub Pages skal fortsat bruge branch main og mappe /(root).
+Updated against the latest supplied screenshots: Post, Afsendere, Plus and Profil proportions, search controls, message rows, category cards, Plus cards, centered profile name and floating bottom navigation.
 
-Denne version bruger relative filstier og en ny service-worker-cache-version.
-Statuslinjen (klokkeslæt, signal og batteri) leveres af iOS selv og er derfor
-ikke tegnet ind som falsk tekst.
-
-Profilkortet viser Albert V. Sørensens foto og navn, men er tydeligt markeret
-som ugyldigt ID. Alderskortet er ligeledes ikke et gyldigt aldersbevis. Der er
-ingen aktiv QR-identifikation, login, MitID eller adgang til digital post.
-
-Efter upload: åbn siden i Safari, genindlæs, og luk/åbn derefter hjemmeskærms-
-appen helt. Hvis den fortsætter med at vise cachet indhold, fjern hjemmeskærms-
-genvejen og tilføj den igen fra den nye Safari-side.
+The prototype uses fictional sample messages. It is not connected to e-Boks, public authorities, MitID, identity verification or age verification. Profile cards are decorative only and cannot be used as credentials.
+After publishing, close the installed web app fully and reopen it. If needed, remove the old Home Screen shortcut and add it again from Safari.

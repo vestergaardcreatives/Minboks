@@ -163,3 +163,120 @@ h3 { margin: 0; font-size: 14px; line-height: 1.2; font-weight: 760; }
 #app.fullscreen #top-action { width: auto; font-size: 12px; font-weight: 700; }
 
 #topbar.center-title #top-action { width: auto; min-width: 40px; font-size: 12px; font-weight: 700; }
+
+
+/* Home screen refinements based on the latest supplied reference */
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) #topbar {
+  height: 92px; padding: 0 18px; justify-content: center;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) #page-title {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  font-size: 25px; letter-spacing: -.55px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) #header-right {
+  position: absolute; right: 18px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) #top-action {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: #171719; border: 1px solid #343438;
+  display: grid; place-items: center;
+}
+#top-action svg { width: 24px; height: 24px; display: block; }
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) #view {
+  height: calc(100% - 92px); padding: 0 0 112px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .section-head {
+  min-height: 48px; padding: 0 19px; margin: 0 0 8px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .section-head h2,
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .wallet-heading h2,
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .home-plus-title {
+  font-size: 19px; letter-spacing: -.35px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .section-action {
+  border-radius: 24px; background: #141416; border: 1px solid #2c2c30;
+  padding: 7px 15px; font-size: 13px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .mail-list {
+  border-radius: 0; background: #1d1d1f;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .mail-row {
+  min-height: 82px; padding: 10px 19px; gap: 13px;
+  border-bottom-color: #3b3b3e;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .mail-icon {
+  width: 46px; height: 46px; flex-basis: 46px;
+  background: #fff; border: 1px solid #d6d6d8;
+  color: #172a3d; font-size: 17px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .mail-copy strong {
+  font-size: 16px; line-height: 1.18; color: #f5f5f7;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .mail-copy span {
+  font-size: 13px; color: #aeb3bc; margin-top: 5px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .mail-date {
+  font-size: 13px; color: #b7bbc3; font-weight: 650;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .wallet-heading {
+  margin: 20px 19px 10px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .scan-button {
+  border-radius: 22px; padding: 7px 15px; background: #141416;
+  border: 1px solid #2c2c30; font-size: 13px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .wallets {
+  padding: 0 19px; gap: 16px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .wallet-card {
+  width: min(44%, 132px); height: 82px; padding: 12px;
+  border-radius: 7px; box-shadow: inset 0 0 30px #ffffff12;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .wallet-card.red {
+  background: linear-gradient(135deg,#68151b 0%,#8d252b 100%);
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .wallet-card.blue {
+  background: linear-gradient(135deg,#1d3944 0%,#3b5964 100%);
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .wallet-name {
+  font-size: 17px; font-weight: 650;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .wallet-sub {
+  font-size: 11px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .home-plus-title {
+  margin: 44px 19px 10px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .service-panel {
+  margin: 0 19px; border-radius: 9px; background: #1d1d1f;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .service-panel-head {
+  padding: 19px 23px; font-size: 17px; border-bottom-color: #444448;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .service-tile {
+  min-height: 112px; padding: 20px 26px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .service-logo {
+  width: 50px; height: 50px; font-size: 34px; border-radius: 9px;
+  background: #ad292e;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .tabbar {
+  left: 24px; right: 24px; bottom: calc(14px + env(safe-area-inset-bottom));
+  width: auto; height: 66px; padding: 3px 4px;
+  border: 1px solid #414145; border-radius: 38px;
+  background: rgba(31,31,33,.97);
+  box-shadow: 0 8px 26px #0009, inset 0 1px 2px #ffffff10;
+  backdrop-filter: blur(18px);
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .tabbar button {
+  width: 20%; border-radius: 32px; gap: 2px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .tabbar button.active {
+  background: #39393c; box-shadow: inset 0 1px 2px #ffffff12;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .nav-icon {
+  font-size: 22px; height: 24px; line-height: 24px;
+}
+#app:not(.fullscreen):not(.no-topbar):not(.profile-layout) .tabbar small {
+  font-size: 10px; font-weight: 750;
+}

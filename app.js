@@ -10,17 +10,13 @@
   const toast = $('#toast');
 
   const messages = [
-    ['✉','Din arbejdsgiver','Lønseddel 01-12-2026 31-12-2026 Plenty Flow...','tirsdag'],
-    ['♧','Styrelsen for Undervisnin...','Genbestilling af SPS','18. dec.'],
-    ['—','Feriekonto','Bekræftelse på bestilling af feriepengeudbetali...','17. dec.'],
-    ['♧','Styrelsen for Undervisnin...','Genbestilling af SPS','17. dec.'],
-    ['—','Rybners','Forløbsbeskrivelse ifm. SPS-forløb','16. dec.'],
-    ['—','Rybners','Invitation til SPS-app','16. dec.'],
-    ['♙','Uddannelses- og ...','Meddelelse om SU','15. dec.'],
-    ['—','Rybners','Information om dit forløb','14. dec.']
+    ['♛','Styrelsen for Samfundssi...','Forbered dig på kriser','15. dec.'],
+    ['R','Rybners','Informationsbrev om profilundersøgelsen','10. dec.'],
+    ['P','Digital Straffeattest Anmodn...','Digital Straffeattest Anmodning om samtykke','26. nov.'],
+    ['P','Digital Børneattest Anmodni...','Digital Børneattest Anmodning om samtykke','26. nov.']
   ];
   const categories = [
-    ['Banker og sparekasser','79 afsendere'],
+    ['Banker og sparekasser','78 afsendere'],
     ['Benzin og olie','6 afsendere'],
     ['El og forsyning','147 afsendere'],
     ['Forsikringer og A-kasser',''],
@@ -51,8 +47,8 @@
   function homePage() {
     return `
       <div class="section-head"><h2>Din seneste post</h2><button class="section-action" data-go="Post">Vis alle</button></div>
-      ${rowMarkup(messages.slice(0,4))}
-      <div class="wallet-heading"><h2>Din e-Wallet</h2><button class="scan-button" data-action="scan">⌁ Scan</button></div>
+      ${rowMarkup(messages)}
+      <div class="wallet-heading"><h2>Din e-Wallet</h2><button class="scan-button" data-action="scan">▧ Scan</button></div>
       <div class="wallets">
         <button class="wallet-card red" type="button" data-subpage="MinBoks ID"><span class="wallet-name">▣ MinBoks</span><span class="wallet-sub">MinBoks ID</span></button>
         <button class="wallet-card blue" type="button" data-subpage="Aldersbevis"><span class="wallet-name">▣ MinBoks</span><span class="wallet-sub">Aldersbevis</span></button>
@@ -60,35 +56,34 @@
       <h2 class="home-plus-title">Dit Plus</h2>
       <div class="service-panel">
         <button class="service-panel-head" style="width:100%;text-align:left;border:0;background:transparent;color:inherit" data-go="Plus">Øvrige services <span class="chevron">›</span></button>
-        <div class="service-tile"><div class="service-logo">m</div><div class="service-label">MinBoks services</div></div>
+        <div class="service-tile"><div class="service-logo">e</div><div class="service-label">MinBoks services</div></div>
       </div>
       <div class="more-services">Der er mere at se<span>Vi tilføjer løbende nye services</span><button class="pill-button" data-go="Plus">Vis MinBoks Plus</button></div>`;
   }
-
   function postPage() {
-    const filtered = mailFilter === 'Ulæste' ? messages.slice(0,3) : messages;
+    const filtered = mailFilter === 'Ulæste' ? messages.slice(0,2) : messages;
     return `
       <div class="post-toolbar">
-        <button class="account-select" data-action="account-menu">Albert ⌄</button>
-        <div class="post-tools"><button aria-label="Skriv besked" data-action="compose">▧</button><button aria-label="Mapper" data-action="folders">▱</button></div>
+        <button class="account-select" data-action="account-menu">Albert V. Sørensen <span>⌄</span></button>
+        <div class="post-tools"><button aria-label="Skriv besked" data-action="compose">♢</button><button aria-label="Mapper" data-action="folders">▱</button></div>
       </div>
-      <h1 class="post-page-title">Post</h1>
-      <input id="post-search" class="search" type="search" placeholder="⌕ Søg" autocomplete="off" aria-label="Søg i post">
+      <input id="post-search" class="search" type="search" placeholder="⌕  Søg" autocomplete="off" aria-label="Søg i post">
       <div id="post-results">${rowMarkup(filtered)}</div>
+      <div class="post-archive-note">Dette er post, du har modtaget de seneste 90 dage. Find ældre post i dine mapper eller brug søgefunktionen.<button data-action="folders">Åbn mapper</button></div>
       <div class="filter-tabs"><button data-mail-filter="Seneste" class="${mailFilter==='Seneste'?'active':''}">Seneste</button><button data-mail-filter="Ulæste" class="${mailFilter==='Ulæste'?'active':''}">Ulæste</button></div>`;
   }
-
   function sendersPage() {
     return `
-      <div class="tabs"><button data-sender-tab="Afsendere" class="${senderTab==='Afsendere'?'active':''}">Afsendere</button><button data-sender-tab="Tilmeldinger" class="${senderTab==='Tilmeldinger'?'active':''}">Tilmeldinger</button></div>
-      <input id="sender-search" class="search senders-search" type="search" placeholder="⌕ Søg" autocomplete="off" aria-label="Søg afsendere">
+      <div class="senders-header"><h1>Afsendere</h1><button data-sender-tab="Tilmeldinger">Tilmeldinger</button></div>
+      <input id="sender-search" class="search senders-search" type="search" placeholder="⌕  Søg" autocomplete="off" aria-label="Søg afsendere">
       <p class="senders-intro">Slip for de fysiske breve og tilmeld alle, du vil modtage digital post fra</p>
-      <div class="private-feature"><strong>Private virksomheder</strong></div>
-      <div class="private-entry"><strong>Private virksomheder</strong><small>Tilmeld her</small><span class="chevron">›</span></div>
+      <div class="private-card">
+        <div class="private-feature"><strong>Private virksomheder</strong></div>
+        <div class="private-entry"><strong>Private virksomheder</strong><small>Tilmeld her</small><span class="chevron">›</span></div>
+      </div>
       <div class="category-heading">Alle kategorier</div>
       <div class="category-list" id="category-list">${categories.map(c=>`<button class="category-row" type="button" data-action="category"><strong>${c[0]}</strong><span>${c[1]}</span></button>`).join('')}</div>`;
   }
-
   function plusPage() {
     return `
       <input id="plus-search" class="search" type="search" placeholder="⌕ Søg" autocomplete="off" aria-label="Søg i Plus">
@@ -172,7 +167,7 @@
       title.textContent = '';
       topAction.textContent = '';
     } else if (page === 'Profil') {
-      title.textContent = 'Albert';
+      title.textContent = 'Albert V. Sørensen';
       topAction.textContent = 'Log af';
     } else if (page === 'Plus') {
       title.textContent = 'Plus';
@@ -246,7 +241,7 @@
 
   // Fresh cache version: the previous worker's old app shell is discarded on activation.
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=5').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=6').catch(() => {}));
   }
   render();
 })();
