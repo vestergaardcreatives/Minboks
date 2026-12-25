@@ -6,26 +6,31 @@
   <meta name="theme-color" content="#080708">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./style.css">
+  <meta name="apple-mobile-web-app-title" content="MinBoks">
+  <link rel="manifest" href="./manifest.json?v=5">
+  <link rel="apple-touch-icon" href="./icon.png?v=5">
+  <link rel="stylesheet" href="./style.css?v=5">
   <title>MinBoks</title>
 </head>
 <body>
   <main id="app">
     <header id="topbar">
-      <button id="back-button" class="icon-button hidden" aria-label="Tilbage">‹</button>
+      <button id="back-button" class="header-icon is-hidden" type="button" aria-label="Tilbage">‹</button>
       <h1 id="page-title">Hjem</h1>
-      <button id="top-action" class="icon-button" aria-label="Notifikationer">♧</button>
+      <div id="header-right">
+        <button id="top-action" class="header-icon" type="button" aria-label="Notifikationer">♧</button>
+      </div>
     </header>
     <section id="view" aria-live="polite"></section>
     <nav class="tabbar" aria-label="Hovedmenu">
-      <button data-page="Hjem" class="active"><span class="nav-icon">⌂</span><small>Hjem</small></button>
-      <button data-page="Post"><span class="nav-icon">✉</span><small>Post</small></button>
-      <button data-page="Afsendere"><span class="nav-icon">⊕</span><small>Afsendere</small></button>
-      <button data-page="Plus"><span class="nav-icon">▣</span><small>Plus</small></button>
-      <button data-page="Profil"><span class="nav-icon">♟</span><small>Profil</small></button>
+      <button data-page="Hjem" class="active" type="button"><span class="nav-icon home-icon">⌂</span><small>Hjem</small></button>
+      <button data-page="Post" type="button"><span class="nav-icon">✉</span><small>Post</small></button>
+      <button data-page="Afsendere" type="button"><span class="nav-icon add-icon">⊕</span><small>Afsendere</small></button>
+      <button data-page="Plus" type="button"><span class="nav-icon">▣</span><small>Plus</small></button>
+      <button data-page="Profil" type="button"><span class="nav-icon profile-icon">♟</span><small>Profil</small></button>
     </nav>
+    <div id="toast" role="status" aria-live="polite"></div>
   </main>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=5" defer></script>
 </body>
 </html>

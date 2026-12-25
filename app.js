@@ -1,135 +1,252 @@
-const view=document.querySelector('#view');
-const title=document.querySelector('#page-title');
-const back=document.querySelector('#back-button');
-const topAction=document.querySelector('#top-action');
+(() => {
+  'use strict';
+  const $ = (s, root=document) => root.querySelector(s);
+  const view = $('#view');
+  const title = $('#page-title');
+  const topbar = $('#topbar');
+  const topAction = $('#top-action');
+  const backButton = $('#back-button');
+  const app = $('#app');
+  const toast = $('#toast');
 
-const mailData=[
- ['✉','Din arbejdsgiver','Lønseddel 01-12-2026 31-12-2026 Plenty Flow...','tirsdag'],
- ['♧','Styrelsen for Undervisnin...','Genbestilling af SPS','18. dec.'],
- ['—','Feriekonto','Bekræftelse på bestilling af feriepengeudbetali...','17. dec.'],
- ['♧','Styrelsen for Undervisnin...','Genbestilling af SPS','17. dec.'],
- ['—','Rybners','Forløbsbeskrivelse ifm. SPS-forløb','16. dec.'],
- ['—','Rybners','Invitation til SPS-app','16. dec.'],
- ['♙','Uddannelses- og ...','Meddelelse om SU','15. dec.']
-];
-const categories=[
- ['Banker og sparekasser','79 afsendere'],
- ['Benzin og olie','6 afsendere'],
- ['El og forsyning','147 afsendere'],
- ['Forsikringer og A-kasser',''],
- ['Offentlige myndigheder',''],
- ['Tele og internet',''],
- ['Uddannelse','']
-];
-let currentPage='Hjem', subPage=null, senderTab='Afsendere';
+  const messages = [
+    ['✉','Din arbejdsgiver','Lønseddel 01-12-2026 31-12-2026 Plenty Flow...','tirsdag'],
+    ['♧','Styrelsen for Undervisnin...','Genbestilling af SPS','18. dec.'],
+    ['—','Feriekonto','Bekræftelse på bestilling af feriepengeudbetali...','17. dec.'],
+    ['♧','Styrelsen for Undervisnin...','Genbestilling af SPS','17. dec.'],
+    ['—','Rybners','Forløbsbeskrivelse ifm. SPS-forløb','16. dec.'],
+    ['—','Rybners','Invitation til SPS-app','16. dec.'],
+    ['♙','Uddannelses- og ...','Meddelelse om SU','15. dec.'],
+    ['—','Rybners','Information om dit forløb','14. dec.']
+  ];
+  const categories = [
+    ['Banker og sparekasser','79 afsendere'],
+    ['Benzin og olie','6 afsendere'],
+    ['El og forsyning','147 afsendere'],
+    ['Forsikringer og A-kasser',''],
+    ['Offentlige myndigheder',''],
+    ['Tele og internet',''],
+    ['Uddannelse',''],
+    ['Øvrige virksomheder','']
+  ];
+  let page = 'Hjem';
+  let subPage = null;
+  let senderTab = 'Afsendere';
+  let mailFilter = 'Seneste';
+  let toastTimer;
 
-function mailRows(items=mailData){
- return `<div class="mail-list">${items.map(m=>`<button class="mail-row" data-action="mail"><span class="mail-icon">${m[0]}</span><span class="mail-copy"><strong>${m[1]}</strong><span>${m[2]}</span></span><span class="date">${m[3]}</span></button>`).join('')}</div>`;
-}
-function home(){
- return `<div class="section-head"><h2>Din seneste post</h2><button class="text-action" data-go="Post">Vis alle</button></div>
- ${mailRows(mailData.slice(0,4))}
- <div class="wallet-head"><h2>Din e-Wallet</h2><button class="scan" data-action="scan">▧ Scan</button></div>
- <div class="wallets">
-  <button class="wallet red" data-go="MinBoks ID"><span>▣ MinBoks</span><span class="wallet-foot">MinBoks ID</span></button>
-  <button class="wallet blue" data-go="Aldersbevis"><span>▣ MinBoks</span><span class="wallet-foot">Aldersbevis</span></button>
- </div>
- <h2 style="margin:22px 8px 8px">Dit Plus</h2>
- <button class="panel panel-row" style="width:100%;text-align:left" data-go="Plus">Øvrige services <span class="chevron">›</span></button>
- <div class="sub-service"><span class="chevron">›</span><div class="service-logo">m</div><div class="service-caption">MinBoks services</div></div>
- <div class="empty">Der er mere at se<br><span class="muted">Vi tilføjer løbende nye services</span><br><br><button class="text-action" data-go="Plus">Vis MinBoks Plus</button></div>`;
-}
-function post(){
- return `<div class="profile-heading"><span class="small">Alma ⌄</span><span class="small">▧　▱</span></div>
- <input class="search" placeholder="⌕  Søg" aria-label="Søg i post">
- ${mailRows(mailData.concat(mailData.slice(1,5)))}
- <div class="tabs" style="margin-top:12px"><button class="selected">Seneste</button><button>Ulæste</button></div>`;
-}
-function senders(){
- return `<div class="tabs"><button class="${senderTab==='Afsendere'?'selected':''}" data-sender-tab="Afsendere">Afsendere</button><button class="${senderTab==='Tilmeldinger'?'selected':''}" data-sender-tab="Tilmeldinger">Tilmeldinger</button></div>
- <input class="search" placeholder="⌕  Søg">
- <p class="intro">Slip for de fysiske breve og tilmeld alle, du vil modtage digital post fra</p>
- <div class="feature redcard" style="min-height:110px;justify-content:center"><h3 style="text-align:center;max-width:none">Private virksomheder</h3></div>
- <h2 style="margin:17px 8px 8px">Alle kategorier</h2>
- <div class="category-list">${categories.map(c=>`<button class="category" data-action="category"><strong>${c[0]}</strong><span>${c[1]}</span><span class="chevron">›</span></button>`).join('')}</div>`;
-}
-function plus(){
- return `<div class="section-head"><span></span><button class="text-action">Tilføjet</button></div>
- <input class="search" placeholder="⌕  Søg">
- <p class="plus-intro">Med MinBoks Plus kan du nemt betjene dig selv med services, som kan lette din hverdag</p>
- <div class="feature plus-feature redcard"><h3>Drifts- og serviceinformation fra MinBoks</h3><div class="foot"><span>▣　Serviceinformation</span><button data-action="add">Tilføj</button></div></div>
- <div class="feature plus-feature bluecard"><h3>Få dine kvitteringer digitalt</h3><div class="foot"><span>✉　Storebox</span><button data-action="add">Tilføj</button></div></div>
- <div class="feature plus-feature pale"><h3>Få styr på dine adgangskoder</h3><div class="foot"><span>▣　Adgangskoder</span><button data-action="add">Tilføj</button></div></div>
- <div class="feature plus-feature green"><h3>Upload og brug dine gavekort og kundekort digitalt</h3><div class="foot"><span>▣　Mine kundekort</span><button data-action="add">Tilføj</button></div></div>
- <div class="feature plus-feature redcard"><h3>Organiser dine vigtige dokumenter</h3><div class="foot"><span>▣　Vigtige dokumenter</span><button data-action="add">Tilføj</button></div></div>`;
-}
-function profile(){
- return `<div class="profile-heading"><h2>Alma</h2><button class="text-action" data-action="logout">Log af</button></div>
- <div class="profile-group-title">Profiler</div>
- <div class="profile-card">
-  <div class="profile-row"><strong>Post fra private virksomheder</strong><span>Dine profiloplysninger</span></div>
-  <div class="profile-row"><strong>Navn, e-mail, mobilnummer</strong></div>
-  <div class="profile-row"><strong>Notifikationer</strong></div>
- </div>
- <div class="profile-group-title">Post fra det offentlige</div>
- <div class="profile-card">
-  <div class="profile-row"><strong>Post fra det offentlige</strong><span>Dine kontaktoplysninger</span></div>
-  <div class="profile-row"><strong>Kontaktinformation</strong></div>
-  <div class="profile-row"><strong>NemSMS</strong></div>
- </div>
- <div class="profile-group-title">Indstillinger</div>
- <div class="profile-card">
-  <div class="settings-row"><span class="left-icon">♙</span>Sikkerhed <span class="chevron">›</span></div>
-  <div class="settings-row"><span class="left-icon">◎</span>Sprog <span class="chevron">›</span></div>
-  <div class="settings-row"><span class="left-icon">▣</span>Stamoplysninger <span class="chevron">›</span></div>
-  <div class="settings-row"><span class="left-icon">◷</span>Hjælp <span class="chevron">›</span></div>
-  <div class="settings-row"><span class="left-icon">ⓘ</span>Om <span class="chevron">›</span></div>
- </div>
- <div class="profile-group-title">MinBoks</div>
- <div class="profile-card"><div class="settings-row">Udgivelsesoplysninger <span class="chevron">›</span></div></div>
- <p class="legal-note">Uofficiel prototype med fiktive eksempeloplysninger. Ikke tilknyttet offentlige myndigheder eller e-Boks.</p>`;
-}
-function idCard(age=false){
- return `<div class="section-head"><span></span><button class="text-action" data-action="close-card">Luk</button></div>
- <div class="id-card ${age?'blue':''}">
-  <div class="id-brand"><span>▣ MinBoks</span><span class="id-type">${age?'ALDERSBEVIS':'MINBOKS ID'}</span></div>
-  ${age?'<div class="id-age">16+</div>':'<div class="id-person">♙</div><div class="id-name">Navn<strong>Alma Grøngkjær Sigaard</strong></div>'}
- </div>
- <div class="id-actions">
-  <button data-action="photo">Tilføj pasfoto<span>Gør dit bevis klar til personlig fremvisning</span><span class="chevron">›</span></button>
-  <button data-action="qr">Vis QR-kode<span>Del dine oplysninger</span><span class="chevron">›</span></button>
- </div>
- <div class="danger" data-action="remove">Fjern bevis</div>
- <p class="legal-note">${age?'Aldersbeviset er kun en visuel prototype. Det bekræfter ikke din alder.':'MinBoks ID er et visuelt eksempel og kan ikke bruges til identifikation eller login.'}</p>`;
-}
-function render(){
- if(subPage){
-  title.textContent=subPage;
-  back.classList.remove('hidden');
-  topAction.classList.add('hidden');
-  view.innerHTML=idCard(subPage==='Aldersbevis');
-  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.remove('active'));
-  return;
- }
- back.classList.add('hidden');topAction.classList.remove('hidden');
- title.textContent=currentPage;
- topAction.textContent=currentPage==='Hjem'?'♧':currentPage==='Post'?'⌕':'';
- const pages={Hjem:home,Post:post,Afsendere:senders,Plus:plus,Profil:profile};
- view.innerHTML=pages[currentPage]();
- document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.page===currentPage));
-}
-function go(page){subPage=null;currentPage=page;render();view.scrollTop=0;}
-document.querySelector('.tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
-back.addEventListener('click',()=>{subPage=null;go('Hjem')});
-view.addEventListener('click',e=>{
- const goButton=e.target.closest('[data-go]');
- if(goButton){const p=goButton.dataset.go;if(p==='MinBoks ID'||p==='Aldersbevis'){subPage=p;render()}else go(p);return;}
- const tab=e.target.closest('[data-sender-tab]');if(tab){senderTab=tab.dataset.senderTab;render();return;}
- const action=e.target.closest('[data-action]')?.dataset.action;
- if(!action)return;
- const messages={scan:'Scan er ikke tilgængelig i denne prototype.',mail:'Dette er en fiktiv eksempelbesked.',add:'Denne service er vist som et visuelt eksempel.',category:'Afsenderkategorien er kun vist som eksempel.',logout:'Log af er ikke tilgængelig i denne prototype.',photo:'Pasfoto kan ikke tilføjes i denne prototype.',qr:'QR-koder er ikke aktive i denne prototype.',remove:'Beviset kan ikke fjernes i denne prototype.'};
- if(action==='close-card'){subPage=null;render();return;}
- if(messages[action])alert(messages[action]);
-});
-go('Hjem');
-if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+  const showToast = (message) => {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+  };
+  const rowMarkup = (rows) => `<div class="mail-list">${rows.map((m,i)=>`
+    <button class="mail-row" type="button" data-action="open-mail" data-mail-index="${i}">
+      <span class="mail-icon">${m[0]}</span>
+      <span class="mail-copy"><strong>${m[1]}</strong><span>${m[2]}</span></span>
+      <span class="mail-date">${m[3]}</span>
+    </button>`).join('')}</div>`;
+
+  function homePage() {
+    return `
+      <div class="section-head"><h2>Din seneste post</h2><button class="section-action" data-go="Post">Vis alle</button></div>
+      ${rowMarkup(messages.slice(0,4))}
+      <div class="wallet-heading"><h2>Din e-Wallet</h2><button class="scan-button" data-action="scan">⌁ Scan</button></div>
+      <div class="wallets">
+        <button class="wallet-card red" type="button" data-subpage="MinBoks ID"><span class="wallet-name">▣ MinBoks</span><span class="wallet-sub">MinBoks ID</span></button>
+        <button class="wallet-card blue" type="button" data-subpage="Aldersbevis"><span class="wallet-name">▣ MinBoks</span><span class="wallet-sub">Aldersbevis</span></button>
+      </div>
+      <h2 class="home-plus-title">Dit Plus</h2>
+      <div class="service-panel">
+        <button class="service-panel-head" style="width:100%;text-align:left;border:0;background:transparent;color:inherit" data-go="Plus">Øvrige services <span class="chevron">›</span></button>
+        <div class="service-tile"><div class="service-logo">m</div><div class="service-label">MinBoks services</div></div>
+      </div>
+      <div class="more-services">Der er mere at se<span>Vi tilføjer løbende nye services</span><button class="pill-button" data-go="Plus">Vis MinBoks Plus</button></div>`;
+  }
+
+  function postPage() {
+    const filtered = mailFilter === 'Ulæste' ? messages.slice(0,3) : messages;
+    return `
+      <div class="post-toolbar">
+        <button class="account-select" data-action="account-menu">Albert ⌄</button>
+        <div class="post-tools"><button aria-label="Skriv besked" data-action="compose">▧</button><button aria-label="Mapper" data-action="folders">▱</button></div>
+      </div>
+      <h1 class="post-page-title">Post</h1>
+      <input id="post-search" class="search" type="search" placeholder="⌕ Søg" autocomplete="off" aria-label="Søg i post">
+      <div id="post-results">${rowMarkup(filtered)}</div>
+      <div class="filter-tabs"><button data-mail-filter="Seneste" class="${mailFilter==='Seneste'?'active':''}">Seneste</button><button data-mail-filter="Ulæste" class="${mailFilter==='Ulæste'?'active':''}">Ulæste</button></div>`;
+  }
+
+  function sendersPage() {
+    return `
+      <div class="tabs"><button data-sender-tab="Afsendere" class="${senderTab==='Afsendere'?'active':''}">Afsendere</button><button data-sender-tab="Tilmeldinger" class="${senderTab==='Tilmeldinger'?'active':''}">Tilmeldinger</button></div>
+      <input id="sender-search" class="search senders-search" type="search" placeholder="⌕ Søg" autocomplete="off" aria-label="Søg afsendere">
+      <p class="senders-intro">Slip for de fysiske breve og tilmeld alle, du vil modtage digital post fra</p>
+      <div class="private-feature"><strong>Private virksomheder</strong></div>
+      <div class="private-entry"><strong>Private virksomheder</strong><small>Tilmeld her</small><span class="chevron">›</span></div>
+      <div class="category-heading">Alle kategorier</div>
+      <div class="category-list" id="category-list">${categories.map(c=>`<button class="category-row" type="button" data-action="category"><strong>${c[0]}</strong><span>${c[1]}</span></button>`).join('')}</div>`;
+  }
+
+  function plusPage() {
+    return `
+      <input id="plus-search" class="search" type="search" placeholder="⌕ Søg" autocomplete="off" aria-label="Søg i Plus">
+      <p class="plus-intro">Med MinBoks Plus kan du nemt betjene dig selv med services, som kan lette din hverdag</p>
+      <article class="feature-card feature-red"><h3>Drifts- og serviceinformation fra MinBoks</h3><div class="feature-foot"><span><i class="feature-icon">e</i> Serviceinformation</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-blue"><h3>Få dine kvitteringer digitalt</h3><div class="feature-foot"><span><i class="feature-icon">✉</i> Storebox</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-pale"><h3>Få styr på dine adgangskoder</h3><div class="feature-foot"><span><i class="feature-icon">▣</i> Adgangskoder</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-green"><h3>Upload og brug dine gavekort og kundekort digitalt</h3><div class="feature-foot"><span><i class="feature-icon">▣</i> Mine kundekort</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-red"><h3>Organiser dine vigtige dokumenter</h3><div class="feature-foot"><span><i class="feature-icon">▣</i> Vigtige dokumenter</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-orange"><h3>Hold dig opdateret</h3><div class="feature-foot"><span><i class="feature-icon">e</i> MinBoks anbefaler</span><button data-action="open-service">Åbn</button></div></article>`;
+  }
+
+  function profilePage() {
+    return `
+      <div class="profile-section-label" style="margin-top:7px">Profiler</div>
+      <div class="profile-group">
+        <div class="profile-row"><div class="row-copy"><strong>Post fra private virksomheder</strong><span>Dine profiloplysninger</span></div></div>
+        <div class="profile-row"><div class="row-copy">Navn, e-mail, mobilnummer</div></div>
+        <div class="profile-row"><div class="row-copy">Notifikationer</div></div>
+      </div>
+      <div class="profile-section-label">Post fra det offentlige</div>
+      <div class="profile-group">
+        <div class="profile-row"><div class="row-copy"><strong>Post fra det offentlige</strong><span>Dine kontaktoplysninger</span></div><span class="profile-symbol">✉</span></div>
+        <div class="profile-row"><div class="row-copy">Kontaktinformation</div></div>
+        <div class="profile-row"><div class="row-copy">NemSMS</div></div>
+      </div>
+      <div class="profile-section-label">Indstillinger</div>
+      <div class="profile-group">
+        <div class="settings-row"><span class="settings-symbol">♙</span>Sikkerhed <span class="chevron">›</span></div>
+        <div class="settings-row"><span class="settings-symbol">◎</span>Sprog <span class="chevron">›</span></div>
+        <div class="settings-row"><span class="settings-symbol">▣</span>Stamoplysninger <span class="chevron">›</span></div>
+        <div class="settings-row"><span class="settings-symbol">◷</span>Hjælp <span class="chevron">›</span></div>
+        <div class="settings-row"><span class="settings-symbol">ⓘ</span>Om <span class="chevron">›</span></div>
+      </div>
+      <div class="profile-section-label">MinBoks</div>
+      <div class="profile-group"><div class="settings-row">Udgivelsesoplysninger <span class="chevron">›</span></div></div>
+      <p class="profile-note">MinBoks er en uofficiel visuel prototype. Profilkort og alderskort er ikke gyldige som legitimation eller aldersbevis.</p>`;
+  }
+
+  function profileCardPage(isAge=false) {
+    return isAge ? `
+      <div class="age-card">
+        <span class="age-brand">▣ MinBoks</span><span class="age-type">IKKE GYLDIGT ALDERSBEVIS</span>
+        <img class="age-photo" src="./albert.jpg" alt="Profilfoto">
+        <span class="age-placeholder">Alderskort</span>
+      </div>
+      <div class="card-actions">
+        <button class="card-action" data-action="add-photo">Tilføj pasfoto<small>Gør din profil klar til personlig visning</small><span class="chevron">›</span></button>
+        <button class="card-action" data-action="show-qr">Vis QR-kode<small>QR-funktionen er ikke aktiv</small><span class="chevron">›</span></button>
+      </div>
+      <div class="remove-card" data-action="remove-card">Fjern kort</div>
+      <p class="card-disclaimer">Dette er kun et visuelt profilkort. Det bekræfter ikke alder og kan ikke bruges ved køb, adgangskontrol eller som legitimation.</p>` : `
+      <div class="profile-id-card">
+        <div class="profile-id-brand"><span>▣ MinBoks</span><small>MINBOKS ID</small></div>
+        <span class="invalid-label">IKKE GYLDIGT ID</span>
+        <img class="profile-photo" src="./albert.jpg" alt="Profilfoto af Albert V. Sørensen">
+        <div class="profile-id-name">Navn<strong>Albert V. Sørensen</strong></div>
+      </div>
+      <div class="card-actions">
+        <button class="card-action" data-action="add-photo">Tilføj pasfoto<small>Gør dit profilkort klar til personlig visning</small><span class="chevron">›</span></button>
+        <button class="card-action" data-action="show-qr">Vis QR-kode<small>QR-funktionen er ikke aktiv</small><span class="chevron">›</span></button>
+      </div>
+      <div class="remove-card" data-action="remove-card">Fjern kort</div>
+      <p class="card-disclaimer">Dette er et visuelt profilkort i MinBoks. Det er ikke en officiel digital identitet og kan ikke bruges som legitimation eller til login.</p>`;
+  }
+
+  const pageRenderers = { Hjem: homePage, Post: postPage, Afsendere: sendersPage, Plus: plusPage, Profil: profilePage };
+
+  function setHeader() {
+    app.classList.toggle('fullscreen', Boolean(subPage));
+    app.classList.toggle('no-topbar', !subPage && (page === 'Post' || page === 'Afsendere'));
+    app.classList.toggle('profile-layout', !subPage && page === 'Profil');
+    topbar.classList.remove('center-title','profile-title');
+    backButton.classList.add('is-hidden');
+    topAction.style.visibility = 'visible';
+    if (subPage) {
+      title.textContent = subPage === 'MinBoks ID' ? 'MinBoks ID' : 'Aldersbevis';
+      topbar.classList.add('center-title');
+      topAction.textContent = 'Luk';
+    } else if (page === 'Post' || page === 'Afsendere') {
+      title.textContent = '';
+      topAction.textContent = '';
+    } else if (page === 'Profil') {
+      title.textContent = 'Albert';
+      topAction.textContent = 'Log af';
+    } else if (page === 'Plus') {
+      title.textContent = 'Plus';
+      topbar.classList.add('center-title');
+      topAction.textContent = 'Tilføjet';
+    } else {
+      title.textContent = 'Hjem';
+      topAction.textContent = '♧';
+    }
+  }
+  function render() {
+    setHeader();
+    view.innerHTML = subPage ? profileCardPage(subPage === 'Aldersbevis') : pageRenderers[page]();
+    document.querySelectorAll('.tabbar [data-page]').forEach(btn => btn.classList.toggle('active', !subPage && btn.dataset.page === page));
+    view.scrollTop = 0;
+  }
+  function go(next) { subPage = null; page = next; senderTab = 'Afsendere'; render(); }
+
+  document.querySelector('.tabbar').addEventListener('click', e => {
+    const btn = e.target.closest('[data-page]');
+    if (btn) go(btn.dataset.page);
+  });
+  backButton.addEventListener('click', () => { subPage = null; render(); });
+  topAction.addEventListener('click', () => { if (subPage) { subPage = null; render(); return; } if (page === 'Profil') { showToast('Log af er ikke aktiv i denne prototype.'); return; } if (page === 'Plus') { showToast('Du har ikke tilføjet nogen services endnu.'); return; } showToast(page === 'Hjem' ? 'Ingen nye notifikationer.' : 'Der er ingen nye oplysninger.'); });
+
+  view.addEventListener('click', e => {
+    const sub = e.target.closest('[data-subpage]');
+    if (sub) { subPage = sub.dataset.subpage; render(); return; }
+    const nav = e.target.closest('[data-go]');
+    if (nav) { go(nav.dataset.go); return; }
+    const senderTabButton = e.target.closest('[data-sender-tab]');
+    if (senderTabButton) { senderTab = senderTabButton.dataset.senderTab; render(); return; }
+    const filter = e.target.closest('[data-mail-filter]');
+    if (filter) { mailFilter = filter.dataset.mailFilter; render(); return; }
+    const action = e.target.closest('[data-action]')?.dataset.action;
+    if (!action) return;
+    const responses = {
+      scan: 'Scan er ikke aktiv i denne prototype.',
+      'open-mail': 'Dette er en fiktiv eksempelbesked.',
+      'account-menu': 'Profil: Albert V. Sørensen.',
+      compose: 'Det er ikke muligt at skrive eller sende post her.',
+      folders: 'Der er ingen mapper i denne prototype.',
+      category: 'Afsenderkategorien er kun vist som eksempel.',
+      added: 'Du har ikke tilføjet nogen services endnu.',
+      'add-service': 'Denne service er kun vist som en visuel oversigt.',
+      'open-service': 'Denne service er ikke aktiv.',
+      logout: 'Log af er ikke aktiv i denne prototype.',
+      'add-photo': 'Profilfotoet er allerede valgt.',
+      'show-qr': 'Der oprettes ikke en QR-kode til dette profilkort.',
+      'remove-card': 'Kortet er kun en visuel del af prototypen.'
+    };
+    showToast(responses[action] || 'Funktionen er ikke aktiv.');
+  });
+
+  view.addEventListener('input', e => {
+    if (e.target.id === 'post-search') {
+      const q = e.target.value.toLocaleLowerCase('da');
+      const rows = messages.filter(m => m.join(' ').toLocaleLowerCase('da').includes(q));
+      $('#post-results').innerHTML = rowMarkup(rows);
+    }
+    if (e.target.id === 'sender-search') {
+      const q = e.target.value.toLocaleLowerCase('da');
+      const rows = categories.filter(c => c.join(' ').toLocaleLowerCase('da').includes(q));
+      $('#category-list').innerHTML = rows.map(c=>`<button class="category-row" type="button" data-action="category"><strong>${c[0]}</strong><span>${c[1]}</span></button>`).join('');
+    }
+    if (e.target.id === 'plus-search') {
+      const q = e.target.value.toLocaleLowerCase('da');
+      view.querySelectorAll('.feature-card').forEach(card => card.hidden = !card.innerText.toLocaleLowerCase('da').includes(q));
+    }
+  });
+
+  // Fresh cache version: the previous worker's old app shell is discarded on activation.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=5').catch(() => {}));
+  }
+  render();
+})();
