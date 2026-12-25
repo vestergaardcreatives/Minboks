@@ -399,11 +399,53 @@ html,body{background:#000;color:var(--white)}
 .demo-brand i{display:grid;width:20px;height:20px;place-items:center;border-radius:5px;background:#fff;color:#a52c32;font-style:normal;font-size:15px}
 .demo-age .demo-brand i{color:#334c58}
 .demo-card-main{display:flex;align-items:center;gap:24px;margin-top:14px}
-.demo-avatar{width:80px;height:90px;display:grid;place-items:center;flex:0 0 80px;border:1px solid #ffffff50;border-radius:10px;background:#ffffff21}
-.demo-avatar svg{width:46px;height:54px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
-.demo-card-detail{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.demo-avatar{width:80px;height:90px;display:grid;place-items:center;flex:0 0 80px;overflow:hidden;border:1px solid #ffffff50;border-radius:10px;background:#ffffff21}
+.demo-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.demo-card-detail{position:relative;z-index:2;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
 .demo-card-detail strong{font-size:48px;line-height:1;font-weight:700}.demo-card-detail small{font-size:11px;color:#ffffffc9}.demo-card-detail b{font-size:14px;line-height:1.2}
 .demo-watermark{position:absolute;left:50%;top:54%;width:max-content;padding:6px 12px;border:2px solid #ffffffa8;border-radius:5px;background:#0009;color:#fff;transform:translate(-50%,-50%) rotate(-12deg);font-size:15px;font-weight:900;letter-spacing:1px;white-space:nowrap}
 .wallet-detail-actions .wallet-detail-row{border-bottom:1px solid #39393c}.wallet-detail-actions .wallet-detail-row:first-child{border-radius:10px 10px 0 0}.wallet-detail-actions .wallet-detail-row:last-child{border-bottom:0;border-radius:0 0 10px 10px}
 .wallet-detail-row.remove-proof{width:100%;margin-top:14px;text-align:left}
 @media(max-height:760px){.wallet-detail-spacer{flex-basis:20vh}.demo-credential{flex-basis:145px}.demo-card-main{margin-top:8px}.demo-avatar{width:68px;height:76px;flex-basis:68px}}
+
+/* Mail detail screens based on the provided attachment previews */
+#app.mail-open #topbar{display:none}
+#app.mail-open #view{display:block;width:100%;height:100%;padding:0;border:0;border-radius:0;overflow:hidden}
+.mail-reader{position:relative;width:100%;height:100%;overflow:hidden;background:#000;color:#f5f5f7}
+.reader-toolbar{position:absolute;z-index:2;top:0;left:0;right:0;height:55px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.reader-circle{width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid #29292c;border-radius:50%;background:#19191b;color:#f5f5f7}
+.reader-back{font-size:38px;line-height:32px;font-family:Arial,sans-serif;font-weight:300;padding-bottom:5px}
+.reader-tools{display:flex;align-items:center;gap:11px}.reader-color span{font-size:22px;color:#ed61ac;text-shadow:7px 1px #e6ba3e,-4px 5px #55c5d0,1px -5px #a976e8}
+.reader-more{font-size:25px;line-height:1;padding-bottom:8px}
+.letter-window{position:absolute;top:55px;right:0;bottom:0;left:0;overflow:hidden;background:#000}
+.letter-page{height:100%;min-height:100%;margin:0 3px;padding:18px 27px;background:#fff;color:#161616;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+.letter-rybners-mark{margin:0 0 0 auto;width:max-content;text-align:right;color:#555;font-family:Georgia,serif;font-size:19px;line-height:1}
+.letter-rybners-mark small{display:block;margin-top:1px;font-family:Arial,sans-serif;font-size:3.6px;letter-spacing:.25px}
+.letter-school .rybners-letter-copy{margin:62px 4px 0;font-size:6.5px;line-height:1.55}
+.letter-agency{padding:15px 28px}.letter-agency-mark{display:flex;align-items:center;gap:5px;color:#427b83;font-size:7px;line-height:1.1;font-weight:700}
+.agency-crown{font-size:17px;line-height:1}.letter-recipient{margin-top:27px;font-size:6.2px;line-height:1.7}.letter-recipient em{display:block;margin-top:6px;color:#4b9ba0;font-size:5.7px}
+.letter-agency h2{margin:29px 0 15px;font-size:11px;line-height:1.25;font-weight:500;letter-spacing:0}
+.letter-agency p{margin:0 0 8px;font-size:6px;line-height:1.45}.letter-agency p.letter-language{margin-top:10px;color:#258e9b;font-weight:700}.letter-agency .letter-signature{margin-top:5px}
+.attachment-sheet{position:absolute;z-index:3;right:8px;bottom:0;left:8px;overflow:hidden;border:1px solid #39393e;border-radius:33px 33px 31px 31px;background:#050505;box-shadow:0 -4px 18px #0008}
+.attachment-sheet.two-attachments{height:min(258px,40vh)}.attachment-sheet.one-attachment{height:min(207px,32vh)}
+.sheet-handle{width:34px;height:4px;margin:6px auto 5px;border-radius:5px;background:#65656a}
+.sheet-mail-heading{height:56px;display:flex;align-items:center;gap:9px;padding:0 12px;border-bottom:1px solid #29292d}
+.sheet-sender-mark{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border:1px solid #dedee0;border-radius:50%;background:#fff;color:#1b3444;font-family:Georgia,serif;font-size:12px}
+.sheet-sender-mark.agency-sender-mark{font-size:17px;color:#304d57}
+.sheet-mail-heading>div{min-width:0;display:flex;flex-direction:column;gap:3px}.sheet-mail-heading strong,.sheet-mail-heading span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-mail-heading strong{font-size:14px;line-height:1.15;font-weight:750}.sheet-mail-heading span{font-size:12px;line-height:1.1;color:#aeb3bc;font-weight:600}
+.attachments-title{height:39px;display:flex;align-items:center;margin:0;padding:0 12px;border-bottom:1px solid #29292d;font-size:14px;letter-spacing:0}
+.attachment-list{margin:0 10px 10px;overflow:hidden;border-radius:11px;background:#252528}
+.attachment-row{width:100%;height:49px;display:flex;align-items:center;gap:12px;padding:0 13px;border:0;border-bottom:1px solid #39393c;background:transparent;text-align:left;color:#f3f3f4}
+.attachment-row:last-child{border-bottom:0}.attachment-row svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#aeb3bc;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.attachment-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:650}
+.attachment-reader{position:relative;width:100%;height:100%;overflow:hidden;background:#000;color:#f5f5f7}
+.attachment-toolbar-label{position:absolute;left:50%;max-width:52%;overflow:hidden;transform:translateX(-50%);white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:700}
+.attachment-paper-window{position:absolute;top:55px;right:0;bottom:0;left:0;overflow:auto;background:#000}
+.attachment-document{min-height:100%;margin:0 3px;padding:34px 28px;background:#fff;color:#222;font-family:Arial,Helvetica,sans-serif}
+.test-document-label{display:inline-block;margin-bottom:12px;padding:5px 7px;border:1px solid #477f87;border-radius:3px;color:#477f87;font-size:8px;font-weight:800;letter-spacing:.5px}
+.test-document-filename{display:block;color:#777;font-size:9px;line-height:1.4;overflow-wrap:anywhere}
+.attachment-document h1{margin:28px 0 18px;font-size:20px;line-height:1.25;font-weight:650}
+.attachment-document p{margin:0 0 18px;font-size:15px;line-height:1.65}
+.attachment-document .test-document-note{margin-top:42px;padding-top:12px;border-top:1px solid #ddd;color:#777;font-size:11px}
+@media(max-height:700px){.attachment-sheet.two-attachments{height:min(242px,43vh)}.attachment-sheet.one-attachment{height:min(190px,34vh)}.sheet-mail-heading{height:51px}.attachment-row{height:45px}.letter-agency h2{margin-top:20px}}

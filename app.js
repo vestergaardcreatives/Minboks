@@ -28,6 +28,8 @@
   ];
   let page = 'Hjem';
   let subPage = null;
+  let openMailIndex = null;
+  let attachmentPreview = null;
   let senderTab = 'Afsendere';
   let mailFilter = 'Seneste';
   let toastTimer;
@@ -38,12 +40,94 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
   };
-  const rowMarkup = (rows) => `<div class="mail-list">${rows.map((m,i)=>`
-    <button class="mail-row" type="button" data-action="open-mail" data-mail-index="${i}">
+  const rowMarkup = (rows) => `<div class="mail-list">${rows.map(m=>`
+    <button class="mail-row" type="button" data-action="open-mail" data-mail-index="${messages.indexOf(m)}">
       <span class="mail-icon">${m[0]}</span>
       <span class="mail-copy"><strong>${m[1]}</strong><span>${m[2]}</span></span>
       <span class="mail-trailing"><span class="mail-date">${m[3]}</span>${m[4] ? '<svg class="paperclip" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5 14.8 5.7a4 4 0 0 1 5.7 5.7l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.1-9.1"/></svg>' : ''}</span>
     </button>`).join('')}</div>`;
+
+  const mailDetails = {
+    0: {
+      sender: 'Styrelsen for Samfundssikkerhed',
+      subject: 'Forbered dig på kriser',
+      senderMark: '♛',
+      attachments: ['Forberedt på kriser'],
+      sampleTexts: [
+        'En krise kan påvirke adgangen til vand eller muligheden for at handle. Tal med dem, du bor sammen med, om hvordan I holder kontakt, og hvad I gør, hvis hverdagen pludselig ændrer sig. En lille plan kan gøre det lettere at hjælpe hinanden.',
+        'Det kan være en fordel at kende sine naboer, før der opstår en situation, hvor nogen har brug for hjælp. Aftal gerne, hvordan I deler praktiske oplysninger, og hvem der kan kontaktes, hvis telefon eller internet ikke virker.',
+        'Tænk over, hvad din husstand bruger i løbet af nogle dage. Drikkevand, mad, nødvendig medicin og en lyskilde kan være gode ting at have styr på. Gennemgå listen en gang imellem, så den passer til jeres behov.'
+      ],
+      document: `
+        <div class="letter-agency-mark"><span class="agency-crown">♛</span><span>Styrelsen for<br>Samfundssikkerhed</span></div>
+        <div class="letter-recipient">Kære Albert Vestergaard Sørensen<br><em>Forberedt på kriser</em></div>
+        <h2>Forbered dig, så står vi stærkere</h2>
+        <p>Når en krise rammer, gør det en forskel, at vi er forberedte, og at vi har talt sammen. Derfor er det en god idé, at du og din familie overvejer, hvordan I kan klare jer i nogle dage.</p>
+        <p>Styrelsen for Samfundssikkerhed har i samarbejde med myndigheder og andre aktører samlet gode råd i folderen <b>Forberedt på kriser</b>.</p>
+        <p>Den peger blandt andet på, at det kan være en hjælp at have vand, mad og nødvendig medicin på lager. Tal også med familie, venner eller naboer om, hvordan I kan hjælpe hinanden.</p>
+        <p>Du kan læse mere om anbefalingerne og finde flere råd i den vedhæftede folder.</p>
+        <p class="letter-language">English and other languages<br>Information on how to prepare for crisis situations is available in several languages at samsik.dk/beredskab.</p>
+        <p>Med venlig hilsen</p>
+        <p class="letter-signature">Laila Reenberg<br>Direktør, Styrelsen for Samfundssikkerhed</p>`
+    },
+    1: {
+      sender: 'Rybners',
+      subject: 'Informationsbrev om profilundersøgelsen',
+      senderMark: 'R',
+      attachments: ['Rybners_Infotilelever_Ungeprofilund...', 'Rybners_Infotilforældre_Ungeprofilu...'],
+      sampleTexts: [
+        'Ungeprofilundersøgelsen handler om unges hverdag, trivsel og fællesskaber. Når mange elever deltager, kan svarene give skolen og kommunen et samlet indblik i, hvad der fylder for unge.',
+        'Læs informationen om undersøgelsen, før du beslutter dig for at deltage. Hvis du har spørgsmål om indholdet eller om, hvordan svarene bruges, kan du tale med en lærer eller en voksen, du har tillid til.',
+        'Der er ikke rigtige eller forkerte svar i en undersøgelse om hverdagsliv. Det vigtigste er, at du læser vejledningen og svarer ud fra dine egne oplevelser. Oplysninger behandles efter rammerne beskrevet i informationsbrevet.'
+      ],
+      document: `
+        <div class="letter-rybners-mark">Rybners<small>GYMNASIUM</small></div>
+        <p class="rybners-letter-copy">Rybners Gymnasium gennemfører Ungeprofilundersøgelsen, på vegne af Esbjerg Kommune. I vedhæftede filer finder du information om ungeprofilundersøgelsen 2024/2025.</p>`
+    }
+  };
+
+  function mailDetailPage(index) {
+    const mail = mailDetails[index];
+    const attachmentRows = mail.attachments.map((name, attachmentIndex) => `
+      <button class="attachment-row" type="button" data-action="open-attachment" data-attachment-index="${attachmentIndex}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5 14.8 5.7a4 4 0 0 1 5.7 5.7l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.1-9.1"/></svg>
+        <span>${name}</span>
+      </button>`).join('');
+
+    return `
+      <div class="mail-reader">
+        <div class="reader-toolbar">
+          <button class="reader-circle reader-back" type="button" data-action="mail-back" aria-label="Tilbage">‹</button>
+          <div class="reader-tools"><button class="reader-circle reader-color" type="button" data-action="mail-options" aria-label="Mailværktøjer"><span>✿</span></button><button class="reader-circle reader-more" type="button" data-action="mail-options" aria-label="Flere muligheder">⋮</button></div>
+        </div>
+        <div class="letter-window"><article class="letter-page ${index === 0 ? 'letter-agency' : 'letter-school'}">${mail.document}</article></div>
+        <section class="attachment-sheet ${mail.attachments.length > 1 ? 'two-attachments' : 'one-attachment'}" aria-label="Mail og vedhæftninger">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-mail-heading"><span class="sheet-sender-mark ${index === 0 ? 'agency-sender-mark' : ''}">${mail.senderMark}</span><div><strong>${mail.sender}</strong><span>${mail.subject}</span></div></div>
+          <h2 class="attachments-title">Vedhæftninger</h2>
+          <div class="attachment-list">${attachmentRows}</div>
+        </section>
+      </div>`;
+  }
+
+  function attachmentPreviewPage() {
+    const mail = mailDetails[attachmentPreview.mailIndex];
+    return `
+      <div class="attachment-reader">
+        <div class="reader-toolbar">
+          <button class="reader-circle reader-back" type="button" data-action="attachment-back" aria-label="Tilbage til mailen">‹</button>
+          <strong class="attachment-toolbar-label">Vedhæftning</strong>
+          <button class="reader-circle reader-more" type="button" data-action="mail-options" aria-label="Flere muligheder">⋮</button>
+        </div>
+        <div class="attachment-paper-window"><article class="attachment-document">
+          <span class="test-document-label">TESTVEDHÆFTNING</span>
+          <span class="test-document-filename">${attachmentPreview.filename}</span>
+          <h1>${mail.subject}</h1>
+          <p>${attachmentPreview.text}</p>
+          <p class="test-document-note">Dette er en fiktiv eksempeltekst til test.</p>
+        </article></div>
+      </div>`;
+  }
 
   function homePage() {
     return `
@@ -129,17 +213,17 @@
 
   function profileCardPage(isAge=false) {
     const description = isAge
-      ? 'Dette demo-alderkort viser et eksempel på et aldersmærke. Det bekræfter ikke alder og kan ikke bruges ved køb, adgangskontrol eller som legitimation.'
-      : 'Dette demo-ID er kun en visuel prototype. Det er ikke en digital identitet og kan ikke bruges til login eller personlig identifikation.';
+      ? 'Aldersbeviset lader dig bekræfte din alder og samtidig forblive anonym. Du kan bruge det online eller fysisk til købmed aldersgrænse og ved adgang til koncerter og natteliv.'
+      : 'e-Boks id er din digitale identitet, som du nemt og sikkert kan bruge online til at logge ind på andre tjenester og til at bevise, hvem du er ved personligt fremmøde.';
     return `
       <div class="wallet-detail-spacer" aria-hidden="true"></div>
       <article class="demo-credential ${isAge ? 'demo-age' : 'demo-id'}" aria-label="Ugyldigt demo ${isAge ? 'aldersbevis' : 'ID'}">
         <div class="demo-card-top"><span class="demo-brand"><i>e</i> Boks</span><span>${isAge ? 'ALDERSBEVIS' : 'E-BOKS ID'}</span></div>
         <div class="demo-card-main">
-          <div class="demo-avatar" aria-label="Illustreret profilavatar"><svg viewBox="0 0 64 72" aria-hidden="true"><circle cx="32" cy="21" r="13"/><path d="M8 65c1-16 10-24 24-24s23 8 24 24z"/></svg></div>
-          <div class="demo-card-detail">${isAge ? '<strong>18+</strong>' : `<small>Navn</small><b>${profileName}</b>`}</div>
+          <div class="demo-avatar"><img src="./albert.jpg" alt="Profilfoto på demo-kortet"></div>
+          <div class="demo-card-detail">${isAge ? '<strong>18+</strong>' : '<small>Navn</small><b>Albert V. Sørensen</b>'}</div>
         </div>
-        <div class="demo-watermark">DEMO · IKKE GYLDIGT</div>
+
       </article>
       <div class="wallet-detail-actions">
         <button class="wallet-detail-row" data-action="add-photo"><strong>Tilføj pasfoto</strong><span>Gør dit bevis klar til personlig fremvisning</span><i class="chevron">›</i></button>
@@ -152,7 +236,8 @@
   const pageRenderers = { Hjem: homePage, Post: postPage, Afsendere: sendersPage, Plus: plusPage, Profil: profilePage };
 
   function setHeader() {
-    app.classList.toggle('fullscreen', Boolean(subPage));
+    app.classList.toggle('fullscreen', Boolean(subPage) || openMailIndex !== null || attachmentPreview !== null);
+    app.classList.toggle('mail-open', openMailIndex !== null || attachmentPreview !== null);
     app.classList.toggle('no-topbar', !subPage && (page === 'Post' || page === 'Afsendere'));
     app.classList.toggle('profile-layout', !subPage && page === 'Profil');
     topbar.classList.remove('center-title','profile-title');
@@ -184,11 +269,11 @@
   }
   function render() {
     setHeader();
-    view.innerHTML = subPage ? profileCardPage(subPage === 'Aldersbevis') : pageRenderers[page]();
+    view.innerHTML = attachmentPreview ? attachmentPreviewPage() : openMailIndex !== null ? mailDetailPage(openMailIndex) : subPage ? profileCardPage(subPage === 'Aldersbevis') : pageRenderers[page]();
     document.querySelectorAll('.tabbar [data-page]').forEach(btn => btn.classList.toggle('active', !subPage && btn.dataset.page === page));
     view.scrollTop = 0;
   }
-  function go(next) { subPage = null; page = next; senderTab = 'Afsendere'; render(); }
+  function go(next) { attachmentPreview = null; openMailIndex = null; subPage = null; page = next; senderTab = 'Afsendere'; render(); }
 
   document.querySelector('.tabbar').addEventListener('click', e => {
     const btn = e.target.closest('[data-page]');
@@ -206,11 +291,29 @@
     if (senderTabButton) { senderTab = senderTabButton.dataset.senderTab; render(); return; }
     const filter = e.target.closest('[data-mail-filter]');
     if (filter) { mailFilter = filter.dataset.mailFilter; render(); return; }
-    const action = e.target.closest('[data-action]')?.dataset.action;
+    const actionElement = e.target.closest('[data-action]');
+    const action = actionElement?.dataset.action;
     if (!action) return;
+    if (action === 'open-mail') {
+      const index = Number(actionElement.dataset.mailIndex);
+      if (mailDetails[index]) { attachmentPreview = null; openMailIndex = index; render(); }
+      return;
+    }
+    if (action === 'mail-back') { attachmentPreview = null; openMailIndex = null; render(); return; }
+    if (action === 'attachment-back') { attachmentPreview = null; render(); return; }
+    if (action === 'open-attachment') {
+      const mail = mailDetails[openMailIndex];
+      const attachmentIndex = Number(actionElement.dataset.attachmentIndex);
+      if (mail && mail.attachments[attachmentIndex]) {
+        const randomText = mail.sampleTexts[Math.floor(Math.random() * mail.sampleTexts.length)];
+        attachmentPreview = { mailIndex: openMailIndex, filename: mail.attachments[attachmentIndex], text: randomText };
+        render();
+      }
+      return;
+    }
+    if (action === 'mail-options') { showToast('Flere mailindstillinger er ikke aktive.'); return; }
     const responses = {
       scan: 'Scan er ikke aktiv i denne prototype.',
-      'open-mail': 'Dette er en fiktiv eksempelbesked.',
       'account-menu': `Profil: ${profileName}.`,
       compose: 'Det er ikke muligt at skrive eller sende post her.',
       folders: 'Der er ingen mapper i denne prototype.',
@@ -219,7 +322,7 @@
       'add-service': 'Denne service er kun vist som en visuel oversigt.',
       'open-service': 'Denne service er ikke aktiv.',
       logout: 'Log af er ikke aktiv i denne prototype.',
-      'add-photo': 'Demoen bruger en illustration i stedet for et personligt foto.',
+      'add-photo': 'Fotoet ligger allerede på dette demo-kort.',
       'show-qr': 'Demoen opretter ikke en QR-kode.',
       'remove-card': 'Demo-kortet er kun en visuel prototype.'
     };
@@ -245,7 +348,7 @@
 
   // Fresh cache version: the previous worker's old app shell is discarded on activation.
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=9').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=15').catch(() => {}));
   }
   render();
 })();
