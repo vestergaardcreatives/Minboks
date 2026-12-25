@@ -1,9 +1,19 @@
-MINBOKS – reference layout v6
+MINBOKS – FINAL REFERENCE BUILD (v7)
 
-Upload every file in this folder to the ROOT of the Minboks repository, replacing older files.
-Keep GitHub Pages on branch main and folder /(root).
+Denne version er tilpasset de seneste skærmbilleder og skærmoptagelsen.
 
-Updated against the latest supplied screenshots: Post, Afsendere, Plus and Profil proportions, search controls, message rows, category cards, Plus cards, centered profile name and floating bottom navigation.
+UPLOAD ALLE FILER DIREKTE I REPOSITORY-RODEN:
+index.html, style.css, app.js, sw.js, manifest.json, icon.svg, icon.png, albert.jpg.
 
-The prototype uses fictional sample messages. It is not connected to e-Boks, public authorities, MitID, identity verification or age verification. Profile cards are decorative only and cannot be used as credentials.
-After publishing, close the installed web app fully and reopen it. If needed, remove the old Home Screen shortcut and add it again from Safari.
+GitHub Pages skal fortsat stå på main og /(root).
+
+Vigtige rettelser:
+- Genkendelige iPhone-proportioner og flydende bundnavigation.
+- Hjem-, Post-, Afsendere-, Plus- og Profil-skærmene er bevaret i den målte layoutstørrelse.
+- Plus-listen indeholder nu de ekstra kort fra skærmoptagelsen: Digital Servicebog, boligpapirer og værdigenstande.
+- MinBoks-branding bruges i stedet for e-Boks-logoet.
+- Albert V. Sørensens foto ligger i albert.jpg og vises kun på et personligt profilkort.
+- Profilkort og alderskort er tydeligt markeret IKKE GYLDIGT; de har ingen aktiv QR-kode, MitID, login eller alderskontrol.
+- Service worker-versionen er ændret til v7 og rydder gamle caches ved aktivering.
+
+Efter publicering: luk MinBoks helt og åbn den igen. Hvis den stadig viser gamle filer, slet genvejen fra hjemmeskærmen, åbn GitHub Pages-linket i Safari, opdatér siden og vælg Føj til hjemmeskærm igen.

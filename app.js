@@ -10,10 +10,10 @@
   const toast = $('#toast');
 
   const messages = [
-    ['♛','Styrelsen for Samfundssi...','Forbered dig på kriser','15. dec.'],
-    ['R','Rybners','Informationsbrev om profilundersøgelsen','10. dec.'],
-    ['P','Digital Straffeattest Anmodn...','Digital Straffeattest Anmodning om samtykke','26. nov.'],
-    ['P','Digital Børneattest Anmodni...','Digital Børneattest Anmodning om samtykke','26. nov.']
+    ['♛','Styrelsen for Samfundssi...','Forbered dig på kriser','15. dec.',true],
+    ['R','Rybners','Informationsbrev om profilundersøgelsen','10. dec.',true],
+    ['P','Digital Straffeattest Anmodn...','Digital Straffeattest Anmodning om samtykke','26. nov.',false],
+    ['P','Digital Børneattest Anmodni...','Digital Børneattest Anmodning om samtykke','26. nov.',false]
   ];
   const categories = [
     ['Banker og sparekasser','78 afsendere'],
@@ -41,17 +41,17 @@
     <button class="mail-row" type="button" data-action="open-mail" data-mail-index="${i}">
       <span class="mail-icon">${m[0]}</span>
       <span class="mail-copy"><strong>${m[1]}</strong><span>${m[2]}</span></span>
-      <span class="mail-date">${m[3]}</span>
+      <span class="mail-trailing"><span class="mail-date">${m[3]}</span>${m[4] ? '<svg class="paperclip" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5 14.8 5.7a4 4 0 0 1 5.7 5.7l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.1-9.1"/></svg>' : ''}</span>
     </button>`).join('')}</div>`;
 
   function homePage() {
     return `
       <div class="section-head"><h2>Din seneste post</h2><button class="section-action" data-go="Post">Vis alle</button></div>
       ${rowMarkup(messages)}
-      <div class="wallet-heading"><h2>Din e-Wallet</h2><button class="scan-button" data-action="scan">▧ Scan</button></div>
+      <div class="wallet-heading"><h2>Din e-Wallet</h2><button class="scan-button" data-action="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2M19 18v3M14 21h2"/></svg><span>Scan</span></button></div>
       <div class="wallets">
-        <button class="wallet-card red" type="button" data-subpage="MinBoks ID"><span class="wallet-name">▣ MinBoks</span><span class="wallet-sub">MinBoks ID</span></button>
-        <button class="wallet-card blue" type="button" data-subpage="Aldersbevis"><span class="wallet-name">▣ MinBoks</span><span class="wallet-sub">Aldersbevis</span></button>
+        <button class="wallet-card red" type="button" data-subpage="MinBoks ID"><span class="wallet-brand"><span class="wallet-mark">M</span>MinBoks</span><span class="wallet-sub">MinBoks ID</span></button>
+        <button class="wallet-card blue" type="button" data-subpage="Aldersbevis"><span class="wallet-brand"><span class="wallet-mark">M</span>MinBoks</span><span class="wallet-sub">Aldersbevis</span></button>
       </div>
       <h2 class="home-plus-title">Dit Plus</h2>
       <div class="service-panel">
@@ -65,7 +65,7 @@
     return `
       <div class="post-toolbar">
         <button class="account-select" data-action="account-menu">Albert V. Sørensen <span>⌄</span></button>
-        <div class="post-tools"><button aria-label="Skriv besked" data-action="compose">♢</button><button aria-label="Mapper" data-action="folders">▱</button></div>
+        <div class="post-tools"><button aria-label="Skriv besked" data-action="compose"><svg viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m14 4 6-3 3 3-3 6-9 9-4 1 1-4Z"/></svg></button><button aria-label="Mapper" data-action="folders"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></button></div>
       </div>
       <input id="post-search" class="search" type="search" placeholder="⌕  Søg" autocomplete="off" aria-label="Søg i post">
       <div id="post-results">${rowMarkup(filtered)}</div>
@@ -86,14 +86,17 @@
   }
   function plusPage() {
     return `
-      <input id="plus-search" class="search" type="search" placeholder="⌕ Søg" autocomplete="off" aria-label="Søg i Plus">
+      <input id="plus-search" class="search" type="search" placeholder="⌕  Søg" autocomplete="off" aria-label="Søg i Plus">
       <p class="plus-intro">Med MinBoks Plus kan du nemt betjene dig selv med services, som kan lette din hverdag</p>
-      <article class="feature-card feature-red"><h3>Drifts- og serviceinformation fra MinBoks</h3><div class="feature-foot"><span><i class="feature-icon">e</i> Serviceinformation</span><button data-action="add-service">Tilføj</button></div></article>
-      <article class="feature-card feature-blue"><h3>Få dine kvitteringer digitalt</h3><div class="feature-foot"><span><i class="feature-icon">✉</i> Storebox</span><button data-action="add-service">Tilføj</button></div></article>
-      <article class="feature-card feature-pale"><h3>Få styr på dine adgangskoder</h3><div class="feature-foot"><span><i class="feature-icon">▣</i> Adgangskoder</span><button data-action="add-service">Tilføj</button></div></article>
-      <article class="feature-card feature-green"><h3>Upload og brug dine gavekort og kundekort digitalt</h3><div class="feature-foot"><span><i class="feature-icon">▣</i> Mine kundekort</span><button data-action="add-service">Tilføj</button></div></article>
-      <article class="feature-card feature-red"><h3>Organiser dine vigtige dokumenter</h3><div class="feature-foot"><span><i class="feature-icon">▣</i> Vigtige dokumenter</span><button data-action="add-service">Tilføj</button></div></article>
-      <article class="feature-card feature-orange"><h3>Hold dig opdateret</h3><div class="feature-foot"><span><i class="feature-icon">e</i> MinBoks anbefaler</span><button data-action="open-service">Åbn</button></div></article>`;
+      <article class="feature-card feature-red feature-serviceinfo"><h3>Drifts- og serviceinformation fra MinBoks</h3><div class="feature-foot"><span><i class="feature-icon">M</i> Serviceinformation</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-blue feature-receipts"><h3>Få dine kvitteringer digitalt</h3><div class="feature-foot"><span><i class="feature-icon">▤</i> Storebox</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-pale feature-passwords"><h3>Få styr på dine adgangskoder</h3><div class="feature-foot"><span><i class="feature-icon">▣</i> Adgangskoder</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-servicebook"><h3>Hold styr på din bil med Digital Servicebog</h3><div class="feature-foot"><span><i class="feature-icon">✓</i> Digital Servicebog</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-home"><h3>Alle dokumenter relateret til din bolig</h3><div class="feature-foot"><span><i class="feature-icon">⌂</i> Mit hjem</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-valuables"><h3>Få en oversigt over dine værdigenstande</h3><div class="feature-foot"><span><i class="feature-icon">◉</i> Værdigenstande</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-green feature-giftcards"><h3>Upload og brug dine gavekort og kundekort digitalt</h3><div class="feature-foot"><span><i class="feature-icon">▣</i> Mine kundekort</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-red feature-documents"><h3>Organiser dine vigtige dokumenter</h3><div class="feature-foot"><span><i class="feature-icon">▤</i> Vigtige dokumenter</span><button data-action="add-service">Tilføj</button></div></article>
+      <article class="feature-card feature-orange feature-advice"><h3>Hold dig opdateret</h3><div class="feature-foot"><span><i class="feature-icon">M</i> MinBoks anbefaler</span><button data-action="open-service">Åbn</button></div></article>`;
   }
 
   function profilePage() {
@@ -118,7 +121,7 @@
         <div class="settings-row"><span class="settings-symbol">◷</span>Hjælp <span class="chevron">›</span></div>
         <div class="settings-row"><span class="settings-symbol">ⓘ</span>Om <span class="chevron">›</span></div>
       </div>
-      <div class="profile-section-label">MinBoks</div>
+      <div class="profile-section-label">Andet</div>
       <div class="profile-group"><div class="settings-row">Udgivelsesoplysninger <span class="chevron">›</span></div></div>
       <p class="profile-note">MinBoks er en uofficiel visuel prototype. Profilkort og alderskort er ikke gyldige som legitimation eller aldersbevis.</p>`;
   }
@@ -159,8 +162,10 @@
     topbar.classList.remove('center-title','profile-title');
     backButton.classList.add('is-hidden');
     topAction.style.visibility = 'visible';
+    topAction.classList.remove('home-bell');
+    topAction.setAttribute('aria-label','');
     if (subPage) {
-      title.textContent = subPage === 'MinBoks ID' ? 'MinBoks ID' : 'Aldersbevis';
+      title.textContent = subPage === 'MinBoks ID' ? 'MinBoks ID' : 'Alderskort';
       topbar.classList.add('center-title');
       topAction.textContent = 'Luk';
     } else if (page === 'Post' || page === 'Afsendere') {
@@ -169,13 +174,16 @@
     } else if (page === 'Profil') {
       title.textContent = 'Albert V. Sørensen';
       topAction.textContent = 'Log af';
+      topAction.setAttribute('aria-label','Log af');
     } else if (page === 'Plus') {
       title.textContent = 'Plus';
       topbar.classList.add('center-title');
       topAction.textContent = 'Tilføjet';
     } else {
       title.textContent = 'Hjem';
-      topAction.textContent = '♧';
+      topAction.classList.add('home-bell');
+      topAction.setAttribute('aria-label','Notifikationer');
+      topAction.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 10h18c0-3-3-3-3-10Z"/><path d="M9.5 22a2.5 2.5 0 0 0 5 0"/></svg>';
     }
   }
   function render() {
@@ -241,7 +249,7 @@
 
   // Fresh cache version: the previous worker's old app shell is discarded on activation.
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=6').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=7').catch(() => {}));
   }
   render();
 })();
