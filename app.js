@@ -8,6 +8,7 @@
   const backButton = $('#back-button');
   const app = $('#app');
   const toast = $('#toast');
+  const profileName = 'Min profil';
 
   const messages = [
     ['♛','Styrelsen for Samfundssi...','Forbered dig på kriser','15. dec.',true],
@@ -50,21 +51,21 @@
       ${rowMarkup(messages)}
       <div class="wallet-heading"><h2>Din e-Wallet</h2><button class="scan-button" data-action="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2M19 18v3M14 21h2"/></svg><span>Scan</span></button></div>
       <div class="wallets">
-        <button class="wallet-card red" type="button" data-subpage="MinBoks ID"><span class="wallet-brand"><span class="wallet-mark">M</span>MinBoks</span><span class="wallet-sub">MinBoks ID</span></button>
-        <button class="wallet-card blue" type="button" data-subpage="Aldersbevis"><span class="wallet-brand"><span class="wallet-mark">M</span>MinBoks</span><span class="wallet-sub">Aldersbevis</span></button>
+        <button class="wallet-card red" type="button" data-subpage="e-Boks ID"><span class="wallet-brand"><span class="wallet-mark">e</span>e-Boks</span><span class="wallet-sub">e-Boks ID</span></button>
+        <button class="wallet-card blue" type="button" data-subpage="Aldersbevis"><span class="wallet-brand"><span class="wallet-mark">e</span>e-Boks</span><span class="wallet-sub">Aldersbevis</span></button>
       </div>
       <h2 class="home-plus-title">Dit Plus</h2>
       <div class="service-panel">
-        <button class="service-panel-head" style="width:100%;text-align:left;border:0;background:transparent;color:inherit" data-go="Plus">Øvrige services <span class="chevron">›</span></button>
-        <div class="service-tile"><div class="service-logo">e</div><div class="service-label">MinBoks services</div></div>
+        <button class="service-panel-head" type="button" data-go="Plus">Øvrige services <span class="chevron">›</span></button>
+        <div class="service-tile"><div class="service-logo">e</div><div class="service-label">e-Boks anbef...</div></div>
       </div>
-      <div class="more-services">Der er mere at se<span>Vi tilføjer løbende nye services</span><button class="pill-button" data-go="Plus">Vis MinBoks Plus</button></div>`;
+      <div class="more-services"><strong>Der er mere at se</strong><span>Vi tilføjer løbende nye services</span><button class="pill-button" data-go="Plus">Vis e-Boks Plus</button></div>`;
   }
   function postPage() {
     const filtered = mailFilter === 'Ulæste' ? messages.slice(0,2) : messages;
     return `
       <div class="post-toolbar">
-        <button class="account-select" data-action="account-menu">Albert V. Sørensen <span>⌄</span></button>
+        <button class="account-select" data-action="account-menu">${profileName} <span>⌄</span></button>
         <div class="post-tools"><button aria-label="Skriv besked" data-action="compose"><svg viewBox="0 0 24 24"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m14 4 6-3 3 3-3 6-9 9-4 1 1-4Z"/></svg></button><button aria-label="Mapper" data-action="folders"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></button></div>
       </div>
       <input id="post-search" class="search" type="search" placeholder="⌕  Søg" autocomplete="off" aria-label="Søg i post">
@@ -87,8 +88,8 @@
   function plusPage() {
     return `
       <input id="plus-search" class="search" type="search" placeholder="⌕  Søg" autocomplete="off" aria-label="Søg i Plus">
-      <p class="plus-intro">Med MinBoks Plus kan du nemt betjene dig selv med services, som kan lette din hverdag</p>
-      <article class="feature-card feature-red feature-serviceinfo"><h3>Drifts- og serviceinformation fra MinBoks</h3><div class="feature-foot"><span><i class="feature-icon">M</i> Serviceinformation</span><button data-action="add-service">Tilføj</button></div></article>
+      <p class="plus-intro">Med e-Boks Plus kan du nemt betjene dig selv med services, som kan lette din hverdag</p>
+      <article class="feature-card feature-red feature-serviceinfo"><h3>Drifts- og serviceinformation fra e-Boks</h3><div class="feature-foot"><span><i class="feature-icon">e</i> Serviceinformation</span><button data-action="add-service">Tilføj</button></div></article>
       <article class="feature-card feature-blue feature-receipts"><h3>Få dine kvitteringer digitalt</h3><div class="feature-foot"><span><i class="feature-icon">▤</i> Storebox</span><button data-action="add-service">Tilføj</button></div></article>
       <article class="feature-card feature-pale feature-passwords"><h3>Få styr på dine adgangskoder</h3><div class="feature-foot"><span><i class="feature-icon">▣</i> Adgangskoder</span><button data-action="add-service">Tilføj</button></div></article>
       <article class="feature-card feature-servicebook"><h3>Hold styr på din bil med Digital Servicebog</h3><div class="feature-foot"><span><i class="feature-icon">✓</i> Digital Servicebog</span><button data-action="add-service">Tilføj</button></div></article>
@@ -127,30 +128,16 @@
   }
 
   function profileCardPage(isAge=false) {
-    return isAge ? `
-      <div class="age-card">
-        <span class="age-brand">▣ MinBoks</span><span class="age-type">IKKE GYLDIGT ALDERSBEVIS</span>
-        <img class="age-photo" src="./albert.jpg" alt="Profilfoto">
-        <span class="age-placeholder">Alderskort</span>
+    const description = isAge
+      ? 'Aldersbeviset lader dig bekræfte din alder og samtidig forblive anonym. Du kan bruge det online eller fysisk til køb med aldersgrænse og ved adgang til koncerter og natteliv.'
+      : 'e-Boks ID er din digitale identitet, som du nemt og sikkert kan bruge online til at logge ind på andre tjenester og til at bevise, hvem du er ved personligt fremmøde.';
+    return `
+      <div class="wallet-detail-spacer" aria-hidden="true"></div>
+      <div class="wallet-detail-actions">
+        <button class="wallet-detail-row" data-action="show-qr"><strong>Vis QR-kode</strong><span>Del dine oplysninger</span><i class="chevron">›</i></button>
+        <button class="wallet-detail-row remove-proof" data-action="remove-card">Fjern bevis</button>
       </div>
-      <div class="card-actions">
-        <button class="card-action" data-action="add-photo">Tilføj pasfoto<small>Gør din profil klar til personlig visning</small><span class="chevron">›</span></button>
-        <button class="card-action" data-action="show-qr">Vis QR-kode<small>QR-funktionen er ikke aktiv</small><span class="chevron">›</span></button>
-      </div>
-      <div class="remove-card" data-action="remove-card">Fjern kort</div>
-      <p class="card-disclaimer">Dette er kun et visuelt profilkort. Det bekræfter ikke alder og kan ikke bruges ved køb, adgangskontrol eller som legitimation.</p>` : `
-      <div class="profile-id-card">
-        <div class="profile-id-brand"><span>▣ MinBoks</span><small>MINBOKS ID</small></div>
-        <span class="invalid-label">IKKE GYLDIGT ID</span>
-        <img class="profile-photo" src="./albert.jpg" alt="Profilfoto af Albert V. Sørensen">
-        <div class="profile-id-name">Navn<strong>Albert V. Sørensen</strong></div>
-      </div>
-      <div class="card-actions">
-        <button class="card-action" data-action="add-photo">Tilføj pasfoto<small>Gør dit profilkort klar til personlig visning</small><span class="chevron">›</span></button>
-        <button class="card-action" data-action="show-qr">Vis QR-kode<small>QR-funktionen er ikke aktiv</small><span class="chevron">›</span></button>
-      </div>
-      <div class="remove-card" data-action="remove-card">Fjern kort</div>
-      <p class="card-disclaimer">Dette er et visuelt profilkort i MinBoks. Det er ikke en officiel digital identitet og kan ikke bruges som legitimation eller til login.</p>`;
+      <p class="wallet-detail-copy">${description}</p>`;
   }
 
   const pageRenderers = { Hjem: homePage, Post: postPage, Afsendere: sendersPage, Plus: plusPage, Profil: profilePage };
@@ -165,14 +152,14 @@
     topAction.classList.remove('home-bell');
     topAction.setAttribute('aria-label','');
     if (subPage) {
-      title.textContent = subPage === 'MinBoks ID' ? 'MinBoks ID' : 'Alderskort';
+      title.textContent = subPage === 'e-Boks ID' ? 'e-Boks ID' : 'Aldersbevis';
       topbar.classList.add('center-title');
       topAction.textContent = 'Luk';
     } else if (page === 'Post' || page === 'Afsendere') {
       title.textContent = '';
       topAction.textContent = '';
     } else if (page === 'Profil') {
-      title.textContent = 'Albert V. Sørensen';
+      title.textContent = profileName;
       topAction.textContent = 'Log af';
       topAction.setAttribute('aria-label','Log af');
     } else if (page === 'Plus') {
@@ -215,7 +202,7 @@
     const responses = {
       scan: 'Scan er ikke aktiv i denne prototype.',
       'open-mail': 'Dette er en fiktiv eksempelbesked.',
-      'account-menu': 'Profil: Albert V. Sørensen.',
+      'account-menu': `Profil: ${profileName}.`,
       compose: 'Det er ikke muligt at skrive eller sende post her.',
       folders: 'Der er ingen mapper i denne prototype.',
       category: 'Afsenderkategorien er kun vist som eksempel.',
@@ -249,7 +236,7 @@
 
   // Fresh cache version: the previous worker's old app shell is discarded on activation.
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=7').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=8').catch(() => {}));
   }
   render();
 })();
