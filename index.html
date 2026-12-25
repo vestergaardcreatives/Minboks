@@ -1,15 +1,31 @@
 <!doctype html>
-<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080708"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>MinBoks</title></head>
-<body><main id="app">
-<div class="status"><span>16.08 ◐</span><span>▮▮ 5G ◉</span></div>
-<header id="topbar"><h1 id="page-title">Hjem</h1><button id="top-action" class="quiet">♧</button></header>
-<section id="view"></section>
-<nav class="tabbar">
-<button data-page="Hjem" class="active"><b>⌂</b><small>Hjem</small></button>
-<button data-page="Post"><b>✉</b><small>Post</small></button>
-<button data-page="Afsendere"><b>⊕</b><small>Afsendere</small></button>
-<button data-page="Plus"><b>▣</b><small>Plus</small></button>
-<button data-page="Profil"><b>♟</b><small>Profil</small></button>
-</nav><div class="home-indicator"></div>
-<div class="demo-tag">MINBOKS · DEMO</div>
-</main><script src="app.js"></script></body></html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080708">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <title>MinBoks</title>
+</head>
+<body>
+  <main id="app">
+    <header id="topbar">
+      <button id="back-button" class="icon-button hidden" aria-label="Tilbage">‹</button>
+      <h1 id="page-title">Hjem</h1>
+      <button id="top-action" class="icon-button" aria-label="Notifikationer">♧</button>
+    </header>
+    <section id="view" aria-live="polite"></section>
+    <nav class="tabbar" aria-label="Hovedmenu">
+      <button data-page="Hjem" class="active"><span class="nav-icon">⌂</span><small>Hjem</small></button>
+      <button data-page="Post"><span class="nav-icon">✉</span><small>Post</small></button>
+      <button data-page="Afsendere"><span class="nav-icon">⊕</span><small>Afsendere</small></button>
+      <button data-page="Plus"><span class="nav-icon">▣</span><small>Plus</small></button>
+      <button data-page="Profil"><span class="nav-icon">♟</span><small>Profil</small></button>
+    </nav>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
