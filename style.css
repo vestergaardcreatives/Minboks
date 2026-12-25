@@ -391,9 +391,16 @@ html,body{background:#000;color:var(--white)}
 .wallet-detail-row.remove-proof{min-height:43px;margin-top:16px;color:#ff3b43;font-size:16px;font-weight:650}.wallet-detail-copy{margin:18px 16px 0;color:#c8cdd3;font-size:14px;line-height:1.5}
 
 .demo-credential{position:relative;isolation:isolate;flex:0 0 165px;overflow:hidden;margin:0 18px 14px;padding:15px;border-radius:12px;color:#fff;background:linear-gradient(130deg,#a32930,#e14138);box-shadow:inset 0 0 35px #ffffff18}
-.demo-credential::before,.demo-credential::after{position:absolute;z-index:-1;content:"";width:110px;height:250px;border-radius:36px;background:#ffffff12;transform:rotate(44deg)}
+.demo-credential::before,.demo-credential::after{position:absolute;z-index:0;content:"";width:110px;height:250px;border-radius:36px;background:#ffffff12;transform:rotate(44deg);pointer-events:none}
 .demo-credential::before{top:-150px;left:42%}.demo-credential::after{bottom:-170px;left:10%}
 .demo-age{background:linear-gradient(130deg,#263f4c,#8499a4)}
+/* Matching translucent diagonal facets on both demo cards. */
+.credential-facets{position:absolute;z-index:0;inset:0;pointer-events:none;opacity:.95;background:linear-gradient(135deg,transparent 0 29%,#ffffff0d 29.2% 43%,transparent 43.2%),linear-gradient(45deg,transparent 0 58%,#ffffff12 58.2% 73%,transparent 73.2%),linear-gradient(125deg,transparent 0 78%,#ffffff0b 78.2% 90%,transparent 90.2%)}
+.demo-card-top,.demo-card-main{position:relative;z-index:2}
+.demo-age{cursor:grab;touch-action:pan-y;transform:perspective(900px) rotateX(var(--card-tilt-x,0deg)) rotateY(var(--card-tilt-y,0deg));transition:transform 140ms ease-out;will-change:transform}
+.credential-shine{position:absolute;z-index:1;top:-110%;left:-30%;width:42%;height:320%;pointer-events:none;opacity:var(--shine-opacity,.42);transform:translate3d(var(--shine-x,0px),var(--shine-y,0px),0) rotate(var(--shine-rotate,27deg));transition:transform 100ms linear,opacity 140ms ease-out;background:linear-gradient(90deg,transparent 0%,#ffffff08 25%,#ffffff30 40%,#ffffff72 50%,#ffffff24 65%,transparent 100%);filter:blur(1.5px);mix-blend-mode:screen}
+.credential-demo-watermark{position:absolute;z-index:4;left:50%;top:54%;padding:5px 9px;border:1px solid #ffffff85;border-radius:4px;background:#15232c66;color:#ffffffd8;transform:translate(-50%,-50%) rotate(-12deg);font-size:9px;font-weight:900;letter-spacing:1.15px;white-space:nowrap;pointer-events:none}
+.credential-motion-hint{position:absolute;z-index:5;right:13px;bottom:9px;color:#ffffffb8;font-size:7px;font-weight:800;letter-spacing:1px;pointer-events:none}
 .demo-card-top{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:750;letter-spacing:.3px}
 .demo-brand{display:flex;align-items:center;gap:4px;font-size:18px;font-weight:650;letter-spacing:-.7px}
 .demo-brand i{display:grid;width:20px;height:20px;place-items:center;border-radius:5px;background:#fff;color:#a52c32;font-style:normal;font-size:15px}
@@ -449,3 +456,15 @@ html,body{background:#000;color:var(--white)}
 .attachment-document p{margin:0 0 18px;font-size:15px;line-height:1.65}
 .attachment-document .test-document-note{margin-top:42px;padding-top:12px;border-top:1px solid #ddd;color:#777;font-size:11px}
 @media(max-height:700px){.attachment-sheet.two-attachments{height:min(242px,43vh)}.attachment-sheet.one-attachment{height:min(190px,34vh)}.sheet-mail-heading{height:51px}.attachment-row{height:45px}.letter-agency h2{margin-top:20px}}
+
+
+/* Decorative, deliberately non-scannable animated QR test overlay */
+.qr-demo-overlay{position:absolute;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.78);backdrop-filter:blur(12px)}
+.qr-demo-panel{position:relative;width:min(100%,350px);padding:26px 22px 24px;border:1px solid #474044;border-radius:22px;background:#171516;text-align:center;box-shadow:0 24px 80px #000b}
+.qr-demo-close{position:absolute;right:13px;top:10px;width:36px;height:36px;border:0;border-radius:50%;background:#30292b;color:#fff;font-size:27px;line-height:1}
+.qr-demo-kicker{margin:4px 0 7px;color:#ed777b;font-size:10px;font-weight:800;letter-spacing:1.6px}
+.qr-demo-panel h2{margin:0 0 18px;font-size:21px}
+.qr-demo-canvas{display:block;width:min(100%,290px);height:auto;margin:0 auto;padding:10px;border:1px solid #d6d6d6;border-radius:7px;background:#fff;image-rendering:pixelated}
+.qr-demo-caption{margin:15px 0 8px;color:#f1eeee;font-size:13px;font-weight:700}
+.qr-demo-status{display:inline-flex;align-items:center;gap:7px;color:#aaa1a2;font-size:11px}
+.qr-demo-status i{width:7px;height:7px;border-radius:50%;background:#67cf93;box-shadow:0 0 8px #67cf93}

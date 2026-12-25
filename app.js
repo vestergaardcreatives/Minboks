@@ -40,7 +40,60 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
   };
-  const rowMarkup = (rows) => `<div class="mail-list">${rows.map(m=>`
+
+  let qrPatternTimer = null;
+  function closeDemoQR() {
+    if (qrPatternTimer) clearTimeout(qrPatternTimer);
+    qrPatternTimer = null;
+    const overlay = app.querySelector('.qr-demo-overlay');
+    if (overlay) overlay.remove();
+  }
+  function showDemoQR() {
+    closeDemoQR();
+    const overlay = document.createElement('div');
+    overlay.className = 'qr-demo-overlay';
+    overlay.innerHTML = `
+      <section class="qr-demo-panel" role="dialog" aria-modal="true" aria-label="Tilfældigt QR-testmønster">
+        <button class="qr-demo-close" type="button" aria-label="Luk">×</button>
+        <div class="qr-demo-kicker">MINBOKS · TEST</div>
+        <h2>QR-testmønster</h2>
+        <canvas class="qr-demo-canvas" width="348" height="348" aria-label="Tilfældigt mønster, ikke en rigtig QR-kode"></canvas>
+        <p class="qr-demo-caption">Tilfældigt mønster – kan ikke scannes</p>
+        <span class="qr-demo-status"><i></i> Mønstret ændres automatisk</span>
+      </section>`;
+    app.appendChild(overlay);
+    const canvas = overlay.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    function redraw() {
+      if (!overlay.isConnected) return;
+      const n = 29, cell = canvas.width / n;
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      // Random modules only: intentionally omit QR finder, timing and alignment patterns.
+      for (let y=0; y<n; y++) {
+        for (let x=0; x<n; x++) {
+          const r = Math.random();
+          if (r < 0.47) {
+            ctx.fillStyle = '#111';
+            const inset = Math.random() > 0.82 ? cell*0.16 : 0;
+            ctx.fillRect(x*cell+inset,y*cell+inset,cell-inset*2,cell-inset*2);
+          }
+        }
+      }
+      // A few scattered white gaps keep it visibly decorative rather than a valid code.
+      for (let i=0;i<18;i++) {
+        const x=Math.floor(Math.random()*n), y=Math.floor(Math.random()*n);
+        ctx.clearRect(x*cell,y*cell,cell,cell);
+      }
+      qrPatternTimer = setTimeout(redraw, 500 + Math.random()*500);
+    }
+    redraw();
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay || e.target.closest('.qr-demo-close')) closeDemoQR();
+    });
+  }
+
+    const rowMarkup = (rows) => `<div class="mail-list">${rows.map(m=>`
     <button class="mail-row" type="button" data-action="open-mail" data-mail-index="${messages.indexOf(m)}">
       <span class="mail-icon">${m[0]}</span>
       <span class="mail-copy"><strong>${m[1]}</strong><span>${m[2]}</span></span>
@@ -211,13 +264,58 @@
       <p class="profile-note">MinBoks er en uofficiel visuel prototype. Profilkort og alderskort er ikke gyldige som legitimation eller aldersbevis.</p>`;
   }
 
+  let ageMotionListening = false;
+  function attachAgeCardMotion() {
+    const card = view.querySelector('.demo-age');
+    if (!card || card.dataset.motionReady === '1') return;
+    card.dataset.motionReady = '1';
+    const handleOrientation = (event) => {
+      if (!Number.isFinite(event.beta) || !Number.isFinite(event.gamma)) return;
+      const beta = Math.max(-40, Math.min(40, event.beta));
+      const gamma = Math.max(-40, Math.min(40, event.gamma));
+      // Move the diagonal specular highlight across the card as the phone tilts.
+      card.style.setProperty('--shine-x', `${gamma * 2.5}px`);
+      card.style.setProperty('--shine-y', `${beta * 1.8}px`);
+      card.style.setProperty('--shine-rotate', `${27 + gamma * .22}deg`);
+      card.style.setProperty('--shine-opacity', `${0.48 + Math.min(0.35, Math.abs(beta + gamma) / 130)}`);
+      card.style.setProperty('--card-tilt-x', `${beta * -.035}deg`);
+      card.style.setProperty('--card-tilt-y', `${gamma * .045}deg`);
+    };
+    card.addEventListener('click', async () => {
+      if (ageMotionListening) return;
+      try {
+        const motionPermission = window.DeviceOrientationEvent?.requestPermission;
+        if (typeof motionPermission === 'function') {
+          const permission = await motionPermission.call(window.DeviceOrientationEvent);
+          if (permission !== 'granted') {
+            showToast('Bevægelseseffekten kræver adgang til bevægelse.');
+            return;
+          }
+        }
+        if (!('DeviceOrientationEvent' in window)) {
+          showToast('Denne enhed understøtter ikke bevægelseseffekten.');
+          return;
+        }
+        window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+        ageMotionListening = true;
+        card.classList.add('motion-enabled');
+        showToast('Vip telefonen for at flytte lysrefleksionen.');
+      } catch (_) {
+        showToast('Bevægelseseffekten kunne ikke aktiveres.');
+      }
+    });
+  }
+
   function profileCardPage(isAge=false) {
     const description = isAge
       ? 'Aldersbeviset lader dig bekræfte din alder og samtidig forblive anonym. Du kan bruge det online eller fysisk til købmed aldersgrænse og ved adgang til koncerter og natteliv.'
       : 'e-Boks id er din digitale identitet, som du nemt og sikkert kan bruge online til at logge ind på andre tjenester og til at bevise, hvem du er ved personligt fremmøde.';
     return `
       <div class="wallet-detail-spacer" aria-hidden="true"></div>
-      <article class="demo-credential ${isAge ? 'demo-age' : 'demo-id'}" aria-label="Ugyldigt demo ${isAge ? 'aldersbevis' : 'ID'}">
+      <article class="demo-credential ${isAge ? 'demo-age' : 'demo-id'}" aria-label="Ugyldigt demo ${isAge ? 'aldersbevis' : 'ID'} – kun visuel prototype">
+        <span class="credential-facets" aria-hidden="true"></span>
+        <span class="credential-demo-watermark" aria-hidden="true">TEST · IKKE GYLDIG</span>
+        ${isAge ? '<span class="credential-shine" aria-hidden="true"></span><span class="credential-motion-hint">TRYK OG VIP TELEFONEN</span>' : ''}
         <div class="demo-card-top"><span class="demo-brand"><i>e</i> Boks</span><span>${isAge ? 'ALDERSBEVIS' : 'E-BOKS ID'}</span></div>
         <div class="demo-card-main">
           <div class="demo-avatar"><img src="./albert.jpg" alt="Profilfoto på demo-kortet"></div>
@@ -226,8 +324,7 @@
 
       </article>
       <div class="wallet-detail-actions">
-        <button class="wallet-detail-row" data-action="add-photo"><strong>Tilføj pasfoto</strong><span>Gør dit bevis klar til personlig fremvisning</span><i class="chevron">›</i></button>
-        <button class="wallet-detail-row" data-action="show-qr"><strong>Vis QR-kode</strong><span>Del dine oplysninger</span><i class="chevron">›</i></button>
+        <button class="wallet-detail-row" data-action="show-qr"><strong>Vis QR-kode</strong><span>Vis et tilfældigt, ikke-scannérbart testmønster</span><i class="chevron">›</i></button>
       </div>
       <button class="wallet-detail-row remove-proof" data-action="remove-card">Fjern bevis</button>
       <p class="wallet-detail-copy">${description}</p>`;
@@ -271,6 +368,7 @@
     setHeader();
     view.innerHTML = attachmentPreview ? attachmentPreviewPage() : openMailIndex !== null ? mailDetailPage(openMailIndex) : subPage ? profileCardPage(subPage === 'Aldersbevis') : pageRenderers[page]();
     document.querySelectorAll('.tabbar [data-page]').forEach(btn => btn.classList.toggle('active', !subPage && btn.dataset.page === page));
+    if (subPage === 'Aldersbevis') attachAgeCardMotion();
     view.scrollTop = 0;
   }
   function go(next) { attachmentPreview = null; openMailIndex = null; subPage = null; page = next; senderTab = 'Afsendere'; render(); }
@@ -312,6 +410,7 @@
       return;
     }
     if (action === 'mail-options') { showToast('Flere mailindstillinger er ikke aktive.'); return; }
+    if (action === 'show-qr') { showDemoQR(); return; }
     const responses = {
       scan: 'Scan er ikke aktiv i denne prototype.',
       'account-menu': `Profil: ${profileName}.`,
@@ -322,12 +421,13 @@
       'add-service': 'Denne service er kun vist som en visuel oversigt.',
       'open-service': 'Denne service er ikke aktiv.',
       logout: 'Log af er ikke aktiv i denne prototype.',
-      'add-photo': 'Fotoet ligger allerede på dette demo-kort.',
       'show-qr': 'Demoen opretter ikke en QR-kode.',
       'remove-card': 'Demo-kortet er kun en visuel prototype.'
     };
     showToast(responses[action] || 'Funktionen er ikke aktiv.');
   });
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDemoQR(); });
 
   view.addEventListener('input', e => {
     if (e.target.id === 'post-search') {
@@ -348,7 +448,7 @@
 
   // Fresh cache version: the previous worker's old app shell is discarded on activation.
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=16').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=18').catch(() => {}));
   }
   render();
 })();
