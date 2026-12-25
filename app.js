@@ -348,7 +348,7 @@
 
   // Fresh cache version: the previous worker's old app shell is discarded on activation.
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=15').catch(() => {}));
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=16').catch(() => {}));
   }
   render();
 })();

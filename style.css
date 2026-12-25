@@ -385,7 +385,7 @@ html,body{background:#000;color:var(--white)}
 #app.fullscreen #top-action{position:absolute;right:14px;width:44px;height:44px;min-width:44px;padding:0;border:1px solid #303033;border-radius:50%;background:#19191b;font-size:0}
 #app.fullscreen #top-action::before{content:'×';font-size:36px;line-height:1;font-weight:300}
 #app.fullscreen #view{display:flex;flex-direction:column;height:calc(100% - 62px);padding:0 16px 28px;border-left:1px solid #6b7783;border-right:1px solid #6b7783;border-bottom:1px solid #6b7783;border-radius:0 0 38px 38px}
-.wallet-detail-spacer{flex:0 0 min(40vh,350px)}.wallet-detail-actions{flex:0 0 auto}
+.wallet-detail-spacer{flex:0 0 clamp(16px,5vh,44px)}.wallet-detail-actions{flex:0 0 auto}
 .wallet-detail-row{position:relative;width:100%;min-height:63px;display:block;padding:12px 16px;border:0;border-radius:10px;background:#1d1d1f;text-align:left}
 .wallet-detail-row strong{display:block;font-size:16px;line-height:1.2}.wallet-detail-row span{display:block;margin-top:5px;color:#aeb3bc;font-size:13px}.wallet-detail-row .chevron{position:absolute;right:16px;top:25px;color:#89a1aa}
 .wallet-detail-row.remove-proof{min-height:43px;margin-top:16px;color:#ff3b43;font-size:16px;font-weight:650}.wallet-detail-copy{margin:18px 16px 0;color:#c8cdd3;font-size:14px;line-height:1.5}
@@ -406,7 +406,7 @@ html,body{background:#000;color:var(--white)}
 .demo-watermark{position:absolute;left:50%;top:54%;width:max-content;padding:6px 12px;border:2px solid #ffffffa8;border-radius:5px;background:#0009;color:#fff;transform:translate(-50%,-50%) rotate(-12deg);font-size:15px;font-weight:900;letter-spacing:1px;white-space:nowrap}
 .wallet-detail-actions .wallet-detail-row{border-bottom:1px solid #39393c}.wallet-detail-actions .wallet-detail-row:first-child{border-radius:10px 10px 0 0}.wallet-detail-actions .wallet-detail-row:last-child{border-bottom:0;border-radius:0 0 10px 10px}
 .wallet-detail-row.remove-proof{width:100%;margin-top:14px;text-align:left}
-@media(max-height:760px){.wallet-detail-spacer{flex-basis:20vh}.demo-credential{flex-basis:145px}.demo-card-main{margin-top:8px}.demo-avatar{width:68px;height:76px;flex-basis:68px}}
+@media(max-height:760px){.demo-credential{flex-basis:145px}.demo-card-main{margin-top:8px}.demo-avatar{width:68px;height:76px;flex-basis:68px}}
 
 /* Mail detail screens based on the provided attachment previews */
 #app.mail-open #topbar{display:none}
